@@ -1,1099 +1,2989 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>سامانه آزمون‌ساز علوم اجتماعی هشتم</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه مدیریت وظایف و هزینه‌ها</title>
   <style>
     :root{
-      --bg:#0b1220; --panel:#121a2b; --text:#e9eefc; --muted:#a9b4d0;
-      --brand:#5aa7ff; --ok:#2dd4bf; --warn:#fbbf24; --bad:#fb7185;
-      --border:rgba(255,255,255,.08); --shadow: 0 10px 30px rgba(0,0,0,.35); --radius:14px;
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --panel-2:#f9fbff;
+      --text:#162033;
+      --muted:#667085;
+      --primary:#2457ff;
+      --primary-2:#1b47d6;
+      --success:#16a34a;
+      --warning:#f59e0b;
+      --danger:#dc2626;
+      --info:#0ea5e9;
+      --border:#d9e1ef;
+      --shadow:0 10px 30px rgba(18, 38, 63, 0.08);
+      --radius:18px;
+      --radius-sm:12px;
+      --gap:16px;
+      --font:Tahoma, Arial, sans-serif;
     }
-    *{box-sizing:border-box}
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html,body{
+      margin:0;
+      padding:0;
+      font-family:var(--font);
+      background:linear-gradient(180deg,#f7f9fe 0%, #eef3ff 100%);
+      color:var(--text);
+      min-height:100%;
+    }
+
     body{
-      margin:0; background: radial-gradient(1200px 900px at 80% -10%, rgba(90,167,255,.25), transparent 55%),
-                  radial-gradient(900px 700px at -10% 20%, rgba(45,212,191,.18), transparent 55%), var(--bg);
-      color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      line-height:1.6;
     }
-    .app{display:grid; grid-template-columns: 300px 1fr; min-height:100vh;}
-    .sidebar{ background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-      border-left:1px solid var(--border); padding:18px; position:sticky; top:0; height:100vh; }
-    .brand{ display:flex; flex-direction:column; gap:6px; padding:10px 12px; border:1px solid var(--border);
-      border-radius: var(--radius); background: rgba(0,0,0,.18); box-shadow: var(--shadow); margin-bottom:14px; }
-    .brand .t{font-weight:800; color:var(--brand)}
-    .nav{display:flex; flex-direction:column; gap:8px}
-    .nav button{ border:1px solid var(--border); background: rgba(0,0,0,.16); color:var(--text);
-      padding:12px; border-radius: 12px; cursor:pointer; text-align:right; transition:.15s; font-size:14px; }
-    .nav button:hover{background: rgba(90,167,255,.1)}
-    .nav button.active{outline:2px solid var(--brand); background: rgba(90,167,255,.15)}
-    .main{padding:20px; max-width:1100px; width:100%; margin:0 auto;}
-    .panel{ border:1px solid var(--border); border-radius: var(--radius); background: rgba(0,0,0,.18); padding:20px; }
-    .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
-    .col{display:flex; flex-direction:column; gap:8px}
-    input, select, textarea{ width:100%; padding:10px 12px; border-radius: 10px; border:1px solid var(--border);
-      background: rgba(10,16,30,.55); color: var(--text); outline:none; font-family:inherit; }
-    textarea{min-height:110px; line-height:1.8}
-    .btn{ border:1px solid var(--border); background: rgba(90,167,255,.15); color:var(--text);
-      padding:10px 16px; border-radius: 10px; cursor:pointer; font-weight:700; transition:.15s; }
-    .btn:hover{transform: translateY(-2px); border-color: var(--brand)}
-    .btn.ok{background: rgba(45,212,191,.15); border-color: rgba(45,212,191,.3)}
-    .btn.danger{background: rgba(251,113,133,.15); border-color: rgba(251,113,133,.3)}
-    .btn.ghost{background: rgba(255,255,255,.04)}
-    .card{ border:1px solid var(--border); background: rgba(255,255,255,.03); border-radius: 12px; padding:15px; margin-bottom:10px; }
-    .qBadge{ padding:4px 8px; border-radius:8px; background: rgba(90,167,255,.15); color: #dcebff; font-size:11px; display:inline-block}
-    .choice-item{ display:flex; align-items:center; gap:8px; margin:5px 0; cursor:pointer; }
-    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
-    .hr{height:1px; background: var(--border); margin:15px 0}
-    .muted{color:var(--muted)}
-    .small{font-size:12px}
-    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:20px}
-    .pill{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background: rgba(0,0,0,.18)}
-    .kws{display:flex; gap:6px; flex-wrap:wrap}
-    .kw{font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--border); background: rgba(255,255,255,.03)}
-    .chapter-box{border:1px dashed var(--border); padding:12px; border-radius:12px; margin-bottom:10px; background:rgba(255,255,255,.02)}
-    @media (max-width: 900px){ .app{grid-template-columns: 1fr} .sidebar{height:auto; position:relative} .grid2{grid-template-columns:1fr} }
+
+    button,input,select,textarea{
+      font:inherit;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .hidden{
+      display:none !important;
+    }
+
+    .app-shell{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .topbar{
+      background:rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid rgba(217,225,239,0.8);
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+
+    .topbar-inner{
+      max-width:1600px;
+      margin:0 auto;
+      padding:14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand-badge{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),#7c3aed);
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+      flex:0 0 auto;
+    }
+
+    .brand-text{
+      min-width:0;
+    }
+
+    .brand-title{
+      margin:0;
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:-0.2px;
+    }
+
+    .brand-subtitle{
+      margin:2px 0 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .topbar-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .chip{
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      border-radius:999px;
+      padding:9px 14px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .chip strong{
+      font-weight:700;
+    }
+
+    .btn{
+      border:1px solid transparent;
+      background:#fff;
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 14px;
+      cursor:pointer;
+      transition:0.2s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-weight:700;
+      box-shadow:0 2px 10px rgba(0,0,0,0.03);
+      user-select:none;
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+    }
+
+    .btn:active{
+      transform:translateY(0);
+    }
+
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:var(--primary-2);
+    }
+
+    .btn-success{
+      background:var(--success);
+      color:#fff;
+    }
+
+    .btn-warning{
+      background:var(--warning);
+      color:#1f2937;
+    }
+
+    .btn-danger{
+      background:var(--danger);
+      color:#fff;
+    }
+
+    .btn-outline{
+      border-color:var(--border);
+      background:#fff;
+    }
+
+    .layout{
+      max-width:1600px;
+      width:100%;
+      margin:0 auto;
+      padding:18px 20px 28px 20px;
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:18px;
+      flex:1;
+    }
+
+    .sidebar{
+      background:rgba(255,255,255,0.9);
+      border:1px solid rgba(217,225,239,0.8);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+      height:fit-content;
+      position:sticky;
+      top:92px;
+    }
+
+    .sidebar h3{
+      margin:0 0 14px 0;
+      font-size:15px;
+    }
+
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .nav button{
+      text-align:right;
+      width:100%;
+      border:1px solid transparent;
+      background:var(--panel-2);
+      border-radius:14px;
+      padding:12px 14px;
+      cursor:pointer;
+      transition:0.2s ease;
+      color:var(--text);
+      font-weight:700;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .nav button:hover{
+      border-color:var(--border);
+      transform:translateX(-2px);
+    }
+
+    .nav button.active{
+      background:linear-gradient(135deg,var(--primary),#7c3aed);
+      color:#fff;
+      box-shadow:0 10px 24px rgba(36,87,255,0.25);
+    }
+
+    .nav small{
+      color:inherit;
+      opacity:0.9;
+      font-weight:400;
+    }
+
+    .content{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      min-width:0;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,#ffffff 0%, #f8fbff 100%);
+      border:1px solid rgba(217,225,239,0.8);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.4fr 1fr;
+      gap:16px;
+      align-items:stretch;
+    }
+
+    .hero-main{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      justify-content:center;
+      min-width:0;
+    }
+
+    .hero-title{
+      margin:0;
+      font-size:22px;
+      font-weight:800;
+      letter-spacing:-0.3px;
+    }
+
+    .hero-desc{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .hero-badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .badge{
+      padding:8px 12px;
+      border-radius:999px;
+      background:#eff4ff;
+      color:#2747bb;
+      border:1px solid #dbe4ff;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .hero-panel{
+      background:rgba(255,255,255,0.8);
+      border:1px solid rgba(217,225,239,0.9);
+      border-radius:16px;
+      padding:16px;
+      display:grid;
+      gap:10px;
+      align-content:start;
+    }
+
+    .hero-panel-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      font-size:13px;
+    }
+
+    .hero-panel-row span:first-child{
+      color:var(--muted);
+    }
+
+    .kpi-grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .kpi{
+      background:#fff;
+      border:1px solid rgba(217,225,239,0.8);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+      min-width:0;
+    }
+
+    .kpi-label{
+      font-size:13px;
+      color:var(--muted);
+      margin:0 0 8px 0;
+    }
+
+    .kpi-value{
+      margin:0;
+      font-size:24px;
+      font-weight:800;
+      letter-spacing:-0.5px;
+    }
+
+    .kpi-foot{
+      margin:8px 0 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid rgba(217,225,239,0.8);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      min-width:0;
+    }
+
+    .card-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+
+    .card-title{
+      margin:0;
+      font-size:17px;
+      font-weight:800;
+    }
+
+    .card-subtitle{
+      margin:4px 0 0 0;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+
+    .form-grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      min-width:0;
+    }
+
+    .field label{
+      font-size:13px;
+      color:#334155;
+      font-weight:700;
+    }
+
+    .input, .select, .textarea{
+      width:100%;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:12px;
+      padding:11px 12px;
+      color:var(--text);
+      outline:none;
+      transition:0.2s ease;
+      min-width:0;
+    }
+
+    .textarea{
+      resize:vertical;
+      min-height:108px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus{
+      border-color:#96adff;
+      box-shadow:0 0 0 4px rgba(36,87,255,0.08);
+    }
+
+    .section-divider{
+      height:1px;
+      background:linear-gradient(90deg, transparent, var(--border), transparent);
+      margin:16px 0;
+    }
+
+    .task-toolbar{
+      display:grid;
+      grid-template-columns:1.4fr repeat(4,minmax(0,1fr));
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .task-toolbar .field{
+      margin:0;
+    }
+
+    .task-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .task-item{
+      border:1px solid var(--border);
+      background:linear-gradient(180deg,#fff 0%, #fbfcff 100%);
+      border-radius:16px;
+      padding:14px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:12px;
+    }
+
+    .task-title-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .task-title{
+      margin:0;
+      font-size:16px;
+      font-weight:800;
+    }
+
+    .task-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:8px;
+    }
+
+    .meta-pill{
+      padding:6px 10px;
+      border-radius:999px;
+      background:#f3f6ff;
+      border:1px solid #dbe4ff;
+      color:#1d3b9b;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .meta-pill.gray{
+      background:#f8fafc;
+      border-color:#e5e7eb;
+      color:#475569;
+    }
+
+    .meta-pill.green{
+      background:#edfdf3;
+      border-color:#bbf7d0;
+      color:#166534;
+    }
+
+    .meta-pill.yellow{
+      background:#fffbeb;
+      border-color:#fde68a;
+      color:#92400e;
+    }
+
+    .meta-pill.red{
+      background:#fef2f2;
+      border-color:#fecaca;
+      color:#991b1b;
+    }
+
+    .task-desc{
+      margin:8px 0 0 0;
+      color:#475569;
+      font-size:13px;
+    }
+
+    .task-actions{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      min-width:180px;
+    }
+
+    .task-actions .btn{
+      width:100%;
+    }
+
+    .status-box{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:800;
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    .status-done{ color:var(--success); }
+    .status-late{ color:var(--warning); }
+    .status-undone{ color:var(--danger); }
+    .status-upcoming{ color:var(--info); }
+
+    .empty-state{
+      border:1px dashed var(--border);
+      border-radius:16px;
+      padding:24px;
+      text-align:center;
+      color:var(--muted);
+      background:#fbfdff;
+    }
+
+    .report-table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+      overflow:hidden;
+    }
+
+    .report-table th,
+    .report-table td{
+      border-bottom:1px solid #e8edf7;
+      padding:10px 8px;
+      text-align:right;
+      vertical-align:top;
+    }
+
+    .report-table th{
+      background:#f8fbff;
+      color:#334155;
+      font-weight:800;
+      position:sticky;
+      top:0;
+      z-index:1;
+    }
+
+    .badge-status{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .badge-status.done{ background:#ecfdf5; color:#166534; }
+    .badge-status.late{ background:#fffbeb; color:#92400e; }
+    .badge-status.undone{ background:#fef2f2; color:#991b1b; }
+    .badge-status.pending{ background:#eff6ff; color:#1d4ed8; }
+
+    .login-wrap{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:20px;
+    }
+
+    .login-card{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns:1.1fr 0.9fr;
+      gap:0;
+      border-radius:26px;
+      overflow:hidden;
+      box-shadow:0 30px 60px rgba(18, 38, 63, 0.14);
+      border:1px solid rgba(217,225,239,0.8);
+      background:#fff;
+    }
+
+    .login-hero{
+      padding:32px;
+      background:linear-gradient(135deg,#1d4ed8 0%, #5b21b6 100%);
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .login-hero h1{
+      margin:0;
+      font-size:28px;
+      line-height:1.35;
+      font-weight:900;
+    }
+
+    .login-hero p{
+      margin:0;
+      color:rgba(255,255,255,0.9);
+      font-size:14px;
+      max-width:42ch;
+    }
+
+    .login-hero .login-points{
+      display:grid;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .login-point{
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.16);
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:13px;
+    }
+
+    .login-form{
+      padding:32px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .login-form h2{
+      margin:0 0 8px 0;
+      font-size:22px;
+      font-weight:900;
+    }
+
+    .login-form .muted{
+      margin:0 0 22px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .login-grid{
+      display:grid;
+      gap:12px;
+    }
+
+    .notice{
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:13px;
+      border:1px solid var(--border);
+      background:#f8fbff;
+      color:#334155;
+    }
+
+    .notice.info{
+      border-color:#bfdbfe;
+      background:#eff6ff;
+      color:#1d4ed8;
+    }
+
+    .notice.warning{
+      border-color:#fde68a;
+      background:#fffbeb;
+      color:#92400e;
+    }
+
+    .notice.success{
+      border-color:#bbf7d0;
+      background:#ecfdf5;
+      color:#166534;
+    }
+
+    .footer{
+      max-width:1600px;
+      width:100%;
+      margin:0 auto;
+      padding:0 20px 22px 20px;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .table-wrap{
+      overflow:auto;
+      max-height:520px;
+      border:1px solid var(--border);
+      border-radius:16px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .tab{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding:9px 14px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:13px;
+    }
+
+    .tab.active{
+      background:var(--primary);
+      color:#fff;
+      border-color:var(--primary);
+    }
+
+    .progress-bar{
+      width:100%;
+      height:12px;
+      border-radius:999px;
+      background:#e6ecf7;
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--primary),#22c55e);
+      width:0%;
+      transition:0.35s ease;
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+    }
+
+    .mini-card{
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fff;
+      padding:14px;
+    }
+
+    .mini-card h4{
+      margin:0 0 6px 0;
+      font-size:13px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .mini-card p{
+      margin:0;
+      font-size:20px;
+      font-weight:900;
+    }
+
+    .timeline{
+      display:grid;
+      gap:10px;
+    }
+
+    .timeline-item{
+      padding:12px 14px;
+      border-radius:14px;
+      background:#f8fbff;
+      border:1px solid #e5ebf7;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .timeline-item strong{
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .timeline-item small{
+      color:var(--muted);
+    }
+
+    .dialog-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:100;
+    }
+
+    .dialog-backdrop.show{
+      display:flex;
+    }
+
+    .dialog{
+      width:min(760px,100%);
+      max-height:90vh;
+      overflow:auto;
+      background:#fff;
+      border-radius:22px;
+      box-shadow:0 30px 80px rgba(0,0,0,0.22);
+      border:1px solid rgba(255,255,255,0.25);
+    }
+
+    .dialog-header{
+      padding:18px 18px 0 18px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .dialog-body{
+      padding:18px;
+    }
+
+    .dialog-title{
+      margin:0;
+      font-size:18px;
+      font-weight:900;
+    }
+
+    .dialog-subtitle{
+      margin:6px 0 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .dialog-actions{
+      padding:0 18px 18px 18px;
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .stack{
+      display:grid;
+      gap:12px;
+    }
+
+    .legend{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .legend-item{
+      padding:7px 10px;
+      border-radius:999px;
+      background:#f8fbff;
+      border:1px solid var(--border);
+      font-size:12px;
+      font-weight:700;
+      color:#334155;
+    }
+
+    .text-right{
+      text-align:right;
+    }
+
+    .small{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .page{
+      display:none;
+    }
+
+    .page.active{
+      display:block;
+    }
+
+    @media (max-width: 1200px){
+      .layout{
+        grid-template-columns:1fr;
+      }
+      .sidebar{
+        position:relative;
+        top:auto;
+      }
+      .hero-grid,
+      .kpi-grid,
+      .grid-2,
+      .mini-grid,
+      .task-toolbar,
+      .form-grid-3,
+      .split{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 760px){
+      .topbar-inner{
+        flex-direction:column;
+        align-items:stretch;
+      }
+      .topbar-actions{
+        justify-content:flex-start;
+      }
+      .login-card{
+        grid-template-columns:1fr;
+      }
+      .login-hero,
+      .login-form{
+        padding:24px;
+      }
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+      .task-item{
+        grid-template-columns:1fr;
+      }
+      .task-actions{
+        min-width:0;
+        flex-direction:row;
+        flex-wrap:wrap;
+      }
+      .task-actions .btn{
+        width:auto;
+        flex:1 1 auto;
+      }
+    }
   </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="t">آزمون‌ساز اجتماعی هشتم</div>
-      <div class="muted" style="font-size:11px">نسخه ۲.۲ - درس‌بندی و بانک دو بخشی</div>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <section class="login-hero">
+        <div>
+          <div class="brand" style="margin-bottom:18px;">
+            <div class="brand-badge">T</div>
+            <div class="brand-text">
+              <h1 class="brand-title" style="color:#fff;margin:0;">سامانه مدیریت وظایف و هزینه‌ها</h1>
+              <p class="brand-subtitle" style="color:rgba(255,255,255,0.8);">نسخه مستقل، رسمی و قابل استقرار در GitHub Pages</p>
+            </div>
+          </div>
+          <h1>مدیریت ساخت‌یافتهٔ وظایف، گزارش‌ها، هزینه‌ها و یادآوری‌ها</h1>
+          <p>این سامانه برای ثبت، پیگیری و گزارش‌گیری از کارهای روزانه، هفتگی، ماهانه و یک‌باره طراحی شده است.</p>
+        </div>
+        <div class="login-points">
+          <div class="login-point">ذخیره‌سازی محلی با <strong>localStorage</strong></div>
+          <div class="login-point">رابط کاملاً رسمی و واکنش‌گرا</div>
+          <div class="login-point">احراز هویت پایه برای سه کاربر تعریف‌شده</div>
+          <div class="login-point">گزارش‌گیری پایان روز و پایان ماه</div>
+        </div>
+      </section>
+
+      <section class="login-form">
+        <h2>ورود به سامانه</h2>
+        <p class="muted">لطفاً نام کاربری و گذرواژه را وارد نمایید.</p>
+
+        <div class="login-grid">
+          <div class="field">
+            <label for="loginUsername">نام کاربری</label>
+            <input id="loginUsername" class="input" type="text" autocomplete="username" placeholder="مثال: arash" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">گذرواژه</label>
+            <input id="loginPassword" class="input" type="password" autocomplete="current-password" placeholder="گذرواژه را وارد نمایید" />
+          </div>
+          <button class="btn btn-primary" id="btnLogin">ورود به سامانه</button>
+          <div class="notice info">
+            کاربران مجاز: <strong>arash</strong>، <strong>kiarash</strong>، <strong>yeganeh</strong>
+          </div>
+        </div>
+      </section>
     </div>
-    <nav class="nav" id="nav">
-      <button data-view="settings" class="active">⚙️ تنظیمات و درس‌بندی</button>
-      <button data-view="bank">📚 بانک سؤالات</button>
-      <button data-view="qa">🔍 پاسخ سریع به سؤال</button>
-      <button data-view="build">🛠 ساخت آزمون</button>
-      <button data-view="exam">📝 شروع امتحان</button>
-      <button data-view="report">📊 کارنامه</button>
-    </nav>
-    <div class="hr"></div>
-    <div class="col small muted">
-      <div>پک‌ها: <span id="countPacks">0</span></div>
-      <div>کل سوالات: <span id="countTotalQ">0</span></div>
-      <div>تعداد درس‌ها: <span id="countLessons">24</span></div>
-      <div class="pill" title="پایگاه داده محلی مرورگر">
-        <span class="mono">localStorage</span> <span class="muted">فعال</span>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">T</div>
+          <div class="brand-text">
+            <h1 class="brand-title">سامانه مدیریت وظایف و هزینه‌ها</h1>
+            <p class="brand-subtitle">نسخه تک‌صفحه‌ای مستقل از سرور</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="chip">کاربر فعال: <strong id="currentUserLabel">—</strong></div>
+          <div class="chip">وضعیت ثبت: <strong id="storageLabel">localStorage</strong></div>
+          <button class="btn btn-outline" id="btnOpenSettings">تنظیمات</button>
+          <button class="btn btn-danger" id="btnLogout">خروج</button>
+        </div>
       </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>دسترسی سریع</h3>
+        <nav class="nav" id="mainNav">
+          <button class="active" data-page="dashboardPage"><span>داشبورد</span><small>نمای کلی</small></button>
+          <button data-page="tasksPage"><span>وظایف</span><small>ثبت و مدیریت</small></button>
+          <button data-page="reportsPage"><span>گزارش‌ها</span><small>پایان روز و ماه</small></button>
+          <button data-page="usersPage"><span>کاربران</span><small>مدیریت دسترسی</small></button>
+          <button data-page="settingsPage"><span>تنظیمات</span><small>پیکربندی</small></button>
+        </nav>
+
+        <div class="section-divider"></div>
+
+        <div class="stack">
+          <div class="notice warning">
+            اعلان‌های مرورگری تنها در زمان فعال بودن برنامه با اطمینان کامل اجرا می‌شوند. 
+          </div>
+          <div class="notice success">
+            تمام متون رابط کاربری به‌صورت رسمی و حرفه‌ای تنظیم شده‌اند.
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="hero">
+          <div class="hero-grid">
+            <div class="hero-main">
+              <h2 class="hero-title">داشبورد مدیریت عملیاتی</h2>
+              <p class="hero-desc">
+                مشاهدهٔ وضعیت جاری وظایف، هزینه‌ها، یادآوری‌ها، پایبندی به برنامه و گزارش‌های پیشرفت، بدون نیاز به localhost یا بک‌اند.
+              </p>
+              <div class="hero-badges">
+                <span class="badge">روزانه</span>
+                <span class="badge">هفتگی</span>
+                <span class="badge">ماهانه</span>
+                <span class="badge">یک‌باره</span>
+                <span class="badge">یادآوری سه‌روزه</span>
+                <span class="badge">یادآوری یک‌روزه</span>
+              </div>
+            </div>
+
+            <div class="hero-panel">
+              <div class="hero-panel-row"><span>تاریخ امروز</span><strong id="todayLabel">—</strong></div>
+              <div class="hero-panel-row"><span>کل وظایف</span><strong id="totalTasksLabel">0</strong></div>
+              <div class="hero-panel-row"><span>در موعد آینده</span><strong id="upcomingTasksLabel">0</strong></div>
+              <div class="hero-panel-row"><span>عقب‌افتاده</span><strong id="overdueTasksLabel">0</strong></div>
+              <div class="hero-panel-row"><span>درصد پایبندی</span><strong id="adherenceLabel">0%</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi">
+            <p class="kpi-label">کارهای امروز</p>
+            <p class="kpi-value" id="kpiToday">0</p>
+            <p class="kpi-foot">شامل موارد برنامه‌ریزی‌شده برای امروز</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">کارهای آینده</p>
+            <p class="kpi-value" id="kpiFuture">0</p>
+            <p class="kpi-foot">مواردی که موعد آن‌ها بعد از امروز است</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">کارهای عقب‌افتاده</p>
+            <p class="kpi-value" id="kpiOverdue">0</p>
+            <p class="kpi-foot">مواردی که از موعدشان عبور کرده‌اند</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">مجموع هزینه‌ها</p>
+            <p class="kpi-value" id="kpiCost">0</p>
+            <p class="kpi-foot">جمع کل هزینه‌های ثبت‌شده</p>
+          </div>
+        </section>
+
+        <section id="dashboardPage" class="page active">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">وضعیت کارها</h3>
+                  <p class="card-subtitle">تقسیم‌بندی بر اساس انجام‌شده، با تأخیر و انجام‌نشده</p>
+                </div>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <h4>انجام‌شده</h4>
+                  <p id="doneCount">0</p>
+                </div>
+                <div class="mini-card">
+                  <h4>با تأخیر</h4>
+                  <p id="lateCount">0</p>
+                </div>
+                <div class="mini-card">
+                  <h4>انجام‌نشده</h4>
+                  <p id="undoneCount">0</p>
+                </div>
+              </div>
+              <div style="margin-top:14px;">
+                <div class="progress-bar"><div class="progress-fill" id="adherenceBar"></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">روزشمار وظایف آینده</h3>
+                  <p class="card-subtitle">نمایش فاصلهٔ زمانی تا موعد هر کار</p>
+                </div>
+              </div>
+              <div class="timeline" id="timelineFuture"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">اعلان‌ها و یادآوری‌ها</h3>
+                  <p class="card-subtitle">سه روز قبل، یک روز قبل، روز موعد و پس از موعد</p>
+                </div>
+              </div>
+              <div class="stack" id="reminderList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">وضعیت پایان روز</h3>
+                  <p class="card-subtitle">آماده برای گزارش روزانه</p>
+                </div>
+              </div>
+              <div class="stack" id="endOfDaySummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tasksPage" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">ثبت وظیفه جدید</h3>
+                  <p class="card-subtitle">ثبت کار روزانه، هفتگی، ماهانه یا یک‌باره</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="taskTitle">عنوان</label>
+                  <input class="input" id="taskTitle" type="text" placeholder="عنوان وظیفه" />
+                </div>
+
+                <div class="field">
+                  <label for="taskAssignee">مسئول</label>
+                  <select class="select" id="taskAssignee"></select>
+                </div>
+
+                <div class="field">
+                  <label for="taskDate">تاریخ</label>
+                  <input class="input" id="taskDate" type="date" />
+                </div>
+
+                <div class="field">
+                  <label for="taskTime">ساعت</label>
+                  <input class="input" id="taskTime" type="time" />
+                </div>
+
+                <div class="field">
+                  <label for="taskType">نوع تکرار</label>
+                  <select class="select" id="taskType">
+                    <option value="once">یک‌باره</option>
+                    <option value="daily">روزانه</option>
+                    <option value="weekly">هفتگی</option>
+                    <option value="monthly">ماهانه</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="taskCost">هزینه</label>
+                  <input class="input" id="taskCost" type="number" min="0" step="1" placeholder="مبلغ" />
+                </div>
+              </div>
+
+              <div class="form-grid" style="margin-top:12px;">
+                <div class="field" style="grid-column:1 / -1;">
+                  <label for="taskDescription">توضیحات</label>
+                  <textarea class="textarea" id="taskDescription" placeholder="توضیحات تکمیلی"></textarea>
+                </div>
+              </div>
+
+              <div class="form-grid-3" style="margin-top:12px;">
+                <div class="field">
+                  <label for="taskReminderMode">الگوی یادآوری</label>
+                  <select class="select" id="taskReminderMode">
+                    <option value="default">سه روز قبل، یک روز قبل و روز موعد</option>
+                    <option value="strict">فقط مطابق الگوی رسمی</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="taskPriority">اولویت</label>
+                  <select class="select" id="taskPriority">
+                    <option value="normal">عادی</option>
+                    <option value="high">بالا</option>
+                    <option value="critical">فوری</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="taskCategory">دسته‌بندی</label>
+                  <select class="select" id="taskCategory">
+                    <option value="general">عمومی</option>
+                    <option value="finance">مالی</option>
+                    <option value="operations">عملیاتی</option>
+                    <option value="reporting">گزارش‌گیری</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="section-divider"></div>
+
+              <div class="split">
+                <button class="btn btn-primary" id="btnAddTask">ثبت وظیفه</button>
+                <button class="btn btn-outline" id="btnClearTaskForm">پاک‌سازی فرم</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">جست‌وجو و فیلتر</h3>
+                  <p class="card-subtitle">جست‌وجو بر اساس عنوان، مسئول، وضعیت، تاریخ و نوع تکرار</p>
+                </div>
+              </div>
+
+              <div class="task-toolbar">
+                <div class="field">
+                  <label for="searchQuery">جست‌وجو</label>
+                  <input class="input" id="searchQuery" type="text" placeholder="جست‌وجوی وظایف" />
+                </div>
+                <div class="field">
+                  <label for="filterAssignee">مسئول</label>
+                  <select class="select" id="filterAssignee">
+                    <option value="">همه</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filterStatus">وضعیت</label>
+                  <select class="select" id="filterStatus">
+                    <option value="">همه</option>
+                    <option value="pending">در انتظار</option>
+                    <option value="done">انجام‌شده</option>
+                    <option value="late">با تأخیر</option>
+                    <option value="undone">انجام‌نشده</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filterType">نوع تکرار</label>
+                  <select class="select" id="filterType">
+                    <option value="">همه</option>
+                    <option value="once">یک‌باره</option>
+                    <option value="daily">روزانه</option>
+                    <option value="weekly">هفتگی</option>
+                    <option value="monthly">ماهانه</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filterDate">تاریخ</label>
+                  <input class="input" id="filterDate" type="date" />
+                </div>
+              </div>
+
+              <div class="tabs" style="margin-bottom:14px;">
+                <button class="tab active" data-task-view="all">همه</button>
+                <button class="tab" data-task-view="today">امروز</button>
+                <button class="tab" data-task-view="future">آینده</button>
+                <button class="tab" data-task-view="overdue">عقب‌افتاده</button>
+                <button class="tab" data-task-view="done">انجام‌شده</button>
+                <button class="tab" data-task-view="undone">انجام‌نشده</button>
+              </div>
+
+              <div id="taskList" class="task-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reportsPage" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">گزارش پایان روز</h3>
+                  <p class="card-subtitle">فهرست کارهای انجام‌شده و انجام‌نشده در پایان روز</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="report-table">
+                  <thead>
+                    <tr>
+                      <th>عنوان</th>
+                      <th>مسئول</th>
+                      <th>وضعیت</th>
+                      <th>تاریخ</th>
+                      <th>هزینه</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dailyReportTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">گزارش پایان ماه</h3>
+                  <p class="card-subtitle">محاسبهٔ پیشرفت یا پسرفت نسبت به برنامه‌ریزی</p>
+                </div>
+              </div>
+              <div class="stack">
+                <div class="mini-grid">
+                  <div class="mini-card">
+                    <h4>برنامه‌ریزی‌شده</h4>
+                    <p id="monthlyPlanned">0</p>
+                  </div>
+                  <div class="mini-card">
+                    <h4>انجام‌شده</h4>
+                    <p id="monthlyCompleted">0</p>
+                  </div>
+                  <div class="mini-card">
+                    <h4>درصد پیشرفت</h4>
+                    <p id="monthlyProgress">0%</p>
+                  </div>
+                </div>
+                <div class="notice info" id="monthlyTrendNotice">
+                  وضعیت ماهانه در حال محاسبه است.
+                </div>
+                <div class="table-wrap">
+                  <table class="report-table">
+                    <thead>
+                      <tr>
+                        <th>شاخص</th>
+                        <th>مقدار</th>
+                        <th>توضیح</th>
+                      </tr>
+                    </thead>
+                    <tbody id="monthlyMetricsTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="usersPage" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">مدیریت کاربران</h3>
+                  <p class="card-subtitle">کاربران پیش‌فرض و امکان تغییر گذرواژه</p>
+                </div>
+              </div>
+
+              <div id="usersList" class="stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">افزودن کاربر جدید</h3>
+                  <p class="card-subtitle">در صورت نیاز می‌توان کاربر جدید تعریف نمود</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="newUserName">نام کاربری</label>
+                  <input class="input" id="newUserName" type="text" placeholder="نام کاربری جدید" />
+                </div>
+                <div class="field">
+                  <label for="newUserPassword">گذرواژه</label>
+                  <input class="input" id="newUserPassword" type="password" placeholder="گذرواژه اولیه" />
+                </div>
+              </div>
+
+              <div class="section-divider"></div>
+
+              <button class="btn btn-primary" id="btnAddUser">ثبت کاربر</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="settingsPage" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">تنظیمات سامانه</h3>
+                  <p class="card-subtitle">پیکربندی عمومی برنامه و عملیات داده</p>
+                </div>
+              </div>
+
+              <div class="stack">
+                <div class="notice">
+                  این برنامه برای اجرا در GitHub Pages طراحی شده است و به localhost نیاز ندارد.
+                </div>
+                <div class="notice warning">
+                  حذف داده‌ها برگشت‌پذیر نیست مگر از نسخهٔ پشتیبان استفاده شود.
+                </div>
+                <div class="split">
+                  <button class="btn btn-outline" id="btnExportData">خروجی داده‌ها</button>
+                  <button class="btn btn-outline" id="btnImportData">ورود داده‌ها</button>
+                </div>
+                <div class="split">
+                  <button class="btn btn-warning" id="btnSeedSample">افزودن داده نمونه</button>
+                  <button class="btn btn-danger" id="btnResetAll">بازنشانی کامل</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">وضعیت سیستم</h3>
+                  <p class="card-subtitle">اطلاعات فنی ذخیره‌شده در مرورگر</p>
+                </div>
+              </div>
+
+              <div class="stack">
+                <div class="timeline-item">
+                  <div>
+                    <strong>کل وظایف</strong>
+                    <small id="sysTotalTasks">0</small>
+                  </div>
+                  <div class="small">tasks</div>
+                </div>
+                <div class="timeline-item">
+                  <div>
+                    <strong>کل کاربران</strong>
+                    <small id="sysTotalUsers">0</small>
+                  </div>
+                  <div class="small">users</div>
+                </div>
+                <div class="timeline-item">
+                  <div>
+                    <strong>آخرین ذخیره‌سازی</strong>
+                    <small id="sysLastSaved">—</small>
+                  </div>
+                  <div class="small">localStorage</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-  </aside>
 
-  <main class="main">
+    <footer class="footer">
+      <div>نسخهٔ مستقل HTML. متن‌ها رسمی طراحی شده‌اند. ذخیره‌سازی: localStorage. اجرا بدون localhost.</div>
+    </footer>
+  </div>
 
-    <!-- VIEW: SETTINGS -->
-    <section id="view-settings" class="panel">
-      <h2>تنظیمات کلی و درس‌بندی فصل‌ها</h2>
-
-      <div class="card">
-        <div class="grid2">
-          <div class="col">
-            <label>تعداد کل درس‌ها</label>
-            <input type="number" id="totalLessonsInput" min="1" value="24">
-            <button class="btn ok" id="btnSaveLessonsCount">ذخیره تعداد درس‌ها</button>
+  <div id="taskDialogBackdrop" class="dialog-backdrop">
+    <div class="dialog">
+      <div class="dialog-header">
+        <div>
+          <h3 class="dialog-title" id="dialogTitle">ویرایش وظیفه</h3>
+          <p class="dialog-subtitle" id="dialogSubtitle">تنظیمات زمان، وضعیت و اطلاعات وظیفه</p>
+        </div>
+        <button class="btn btn-outline" id="btnCloseDialog">بستن</button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="editTitle">عنوان</label>
+            <input class="input" id="editTitle" type="text" />
           </div>
-          <div class="col">
-            <label>تعداد فصل‌ها برای تعریف</label>
-            <input type="number" id="chapterCountInput" min="1" value="8">
-            <button class="btn ghost" id="btnGenerateChapters">ساخت فرم فصل‌ها</button>
+          <div class="field">
+            <label for="editAssignee">مسئول</label>
+            <select class="select" id="editAssignee"></select>
+          </div>
+          <div class="field">
+            <label for="editDate">تاریخ</label>
+            <input class="input" id="editDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="editTime">ساعت</label>
+            <input class="input" id="editTime" type="time" />
+          </div>
+          <div class="field">
+            <label for="editType">نوع تکرار</label>
+            <select class="select" id="editType">
+              <option value="once">یک‌باره</option>
+              <option value="daily">روزانه</option>
+              <option value="weekly">هفتگی</option>
+              <option value="monthly">ماهانه</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editCost">هزینه</label>
+            <input class="input" id="editCost" type="number" min="0" />
           </div>
         </div>
-        <div class="muted small" style="margin-top:10px">
-          اینجا مشخص می‌کنی چند درس داری و هر فصل شامل کدام درس‌هاست. سیستم دیگر از خودش عدد حدس نمی‌زند، چون هنوز آن‌قدر عارف نشده 😌
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0">درس‌های مربوط به هر فصل</h3>
-        <div id="chapterInputs"></div>
-        <button class="btn ok" id="btnSaveChapters">ذخیره درس‌بندی فصل‌ها</button>
-      </div>
-    </section>
-
-    <!-- VIEW: BANK -->
-    <section id="view-bank" class="panel" style="display:none">
-      <h2 class="h">ورود هوشمند سوالات</h2>
-
-      <div class="card">
-        <div class="muted small">
-          الگوی پیشنهادی:<br>
-          <span class="mono">1 سوال: ...</span><br>
-          <span class="mono">پاسخ: ...</span><br>
-          <span class="mono">2 سوال: ...</span><br>
-          نکته: سؤال جدید فقط با دیدن <b>سوال:</b> شروع می‌شود.
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="grid2">
-          <div class="col">
-            <label>این سوال‌ها مربوط به کدام درس هستند؟</label>
-            <select id="bankLessonSelect"></select>
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="editDescription">توضیحات</label>
+            <textarea class="textarea" id="editDescription"></textarea>
           </div>
-          <div class="col">
-            <label>این سوال‌ها در کدام بخش بانک ذخیره شوند؟</label>
-            <select id="bankCategorySelect">
-              <option value="short">سوالات کوتاه</option>
-              <option value="long">سوالات بلند و تشریحی</option>
+        </div>
+
+        <div class="form-grid-3" style="margin-top:12px;">
+          <div class="field">
+            <label for="editReminderMode">الگوی یادآوری</label>
+            <select class="select" id="editReminderMode">
+              <option value="default">سه روز قبل، یک روز قبل و روز موعد</option>
+              <option value="strict">فقط مطابق الگوی رسمی</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editPriority">اولویت</label>
+            <select class="select" id="editPriority">
+              <option value="normal">عادی</option>
+              <option value="high">بالا</option>
+              <option value="critical">فوری</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editCategory">دسته‌بندی</label>
+            <select class="select" id="editCategory">
+              <option value="general">عمومی</option>
+              <option value="finance">مالی</option>
+              <option value="operations">عملیاتی</option>
+              <option value="reporting">گزارش‌گیری</option>
             </select>
           </div>
         </div>
-        <div class="muted small" style="margin-top:10px">
-          نام پک به‌صورت خودکار ساخته می‌شود؛ مثل «درس ۵ - سوالات کوتاه».
-        </div>
-      </div>
 
-      <div class="grid2">
-        <div class="col">
-          <label>۱) چسباندن متن آزاد</label>
-          <textarea id="rawInput" placeholder="مثلاً:
-1 سوال: در زمان عباسیان چگونه شرایط برای تشکیل سلسله های ایرانی بوجود آمد؟
-پاسخ: خلافت عباسیان پس از یک قرن فرمانروایی ضعیف شد...
-2 سوال: ..."></textarea>
-          <div class="row">
-            <button class="btn ok" id="btnAnalyze">تحلیل و استخراج دقیق</button>
-            <button class="btn ghost" id="btnPasteSample">چسباندن نمونه</button>
-          </div>
-        </div>
-        <div class="col">
-          <label>۲) تایید و ویرایش نهایی</label>
-          <div id="analyzeResult" class="card muted" style="min-height:140px; font-size:13px">
-            متن را وارد کن و «تحلیل» را بزن.
-          </div>
-        </div>
-      </div>
-
-      <div class="hr"></div>
-
-      <div class="row" style="justify-content:space-between">
-        <h3>پک‌های ذخیره شده</h3>
-        <div class="row">
-          <button class="btn ghost" id="btnExport">خروجی JSON</button>
-          <button class="btn ghost" id="btnImport">ورود JSON</button>
-          <button class="btn danger" id="btnClearAll">پاکسازی کل دیتابیس</button>
-        </div>
-      </div>
-
-      <div id="packsList"></div>
-    </section>
-
-    <!-- VIEW: QA -->
-    <section id="view-qa" class="panel" style="display:none">
-      <div class="row" style="justify-content:space-between; align-items:flex-start">
-        <div>
-          <h2 style="margin:0 0 8px 0">جستجوی سریع و پاسخ تشریحی</h2>
-          <div class="muted small">با جستجوی دقیق‌تر و نمایش کلمات کلیدی مشترک</div>
-        </div>
-        <div class="pill">
-          <span>آستانه دقت</span>
-          <select id="qaThreshold" style="width:auto; padding:6px 10px">
-            <option value="0.35">بالا</option>
-            <option value="0.28" selected>متعادل</option>
-            <option value="0.20">پایین</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="hr"></div>
-
-      <div class="grid2" style="grid-template-columns:1fr 220px 220px">
-        <div class="col">
-          <label>سؤال خود را اینجا بنویسید:</label>
-          <input type="text" id="qaSearchInput" placeholder="مثلاً: در زمان عباسیان چرا سلسله‌های ایرانی تشکیل شدند؟">
-        </div>
-        <div class="col">
-          <label>فیلتر درس</label>
-          <select id="qaLessonFilter"></select>
-        </div>
-        <div class="col">
-          <label>فیلتر نوع بانک</label>
-          <select id="qaCategoryFilter">
-            <option value="all">همه</option>
-            <option value="short">سوالات کوتاه</option>
-            <option value="long">سوالات بلند و تشریحی</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row" style="margin-top:12px">
-        <button class="btn ok" id="btnQASearch">جستجو</button>
-        <button class="btn ghost" id="btnQAReset">پاک کردن</button>
-      </div>
-
-      <div id="qaResultsBox" style="margin-top:16px"></div>
-    </section>
-
-    <!-- VIEW: BUILD -->
-    <section id="view-build" class="panel" style="display:none">
-      <h2>تنظیمات آزمون</h2>
-
-      <div class="grid2" style="grid-template-columns:1fr 1fr; gap:15px">
-        <div class="col">
-          <label>نام دانش‌آموز</label>
-          <input id="stdName" value="کاربر مهمان">
-        </div>
-
-        <div class="col">
-          <label>نوع آزمون</label>
-          <select id="examMode">
-            <option value="all">آزمون از همه درس‌ها</option>
-            <option value="range">آزمون از بازه درس‌ها</option>
-            <option value="chapters">آزمون فصل‌های انتخابی</option>
-          </select>
-        </div>
-
-        <div class="col" id="rangeBox">
-          <label>بازه درس‌ها</label>
-          <div class="row">
-            <input type="number" id="rangeStart" min="1" value="1" placeholder="از">
-            <input type="number" id="rangeEnd" min="1" value="12" placeholder="تا">
-          </div>
-        </div>
-
-        <div class="col" id="chaptersBox" style="display:none">
-          <label>فصل‌های انتخابی</label>
-          <input id="selectedChaptersInput" placeholder="مثلاً: 1,3,5">
-          <div class="muted small">ابتدا درس‌های مربوط به فصل‌ها را در بخش «تنظیمات و درس‌بندی» ذخیره کنید.</div>
-        </div>
-
-        <div class="col">
-          <label>نوع سوال برای آزمون</label>
-          <select id="examCategoryFilter">
-            <option value="all">همه نوع سوال</option>
-            <option value="short">فقط سوالات کوتاه</option>
-            <option value="long">فقط سوالات بلند و تشریحی</option>
-          </select>
-        </div>
-
-        <div class="col">
-          <label>تعداد سوال</label>
-          <input type="number" id="qCount" value="10">
-        </div>
-
-        <div class="col">
-          <label>زمان (دقیقه)</label>
-          <input type="number" id="qTime" value="15">
-        </div>
-      </div>
-
-      <button class="btn ok" style="margin-top:20px" id="btnStartBuild">ساخت و شروع آزمون</button>
-      <div class="muted small" style="margin-top:10px">
-        اگر «آزمون فصل‌های انتخابی» را انتخاب کردی، حتماً اول درس‌بندی فصل‌ها را در تنظیمات ثبت کن.
-      </div>
-    </section>
-
-    <!-- VIEW: EXAM -->
-    <section id="view-exam" class="panel" style="display:none">
-      <div class="row" style="justify-content:space-between">
-        <h2 id="examTitleHead">در حال برگزاری...</h2>
-        <div class="pill" style="border-color: rgba(90,167,255,.4)">زمان: <span id="timer" class="mono">00:00</span></div>
-      </div>
-      <div id="examContainer" style="margin-top:20px"></div>
-      <button class="btn ok" id="btnSubmitExam">پایان و تصحیح خودکار</button>
-    </section>
-
-    <!-- VIEW: REPORT -->
-    <section id="view-report" class="panel" style="display:none">
-      <h2>کارنامه عملکرد</h2>
-      <div id="reportSummary"></div>
-      <div id="reportDetails"></div>
-    </section>
-  </main>
-</div>
-
-<script>
-/* ---------------- CORE STATE ---------------- */
-const LS_KEY = "social_8th_db_v22";
-let state = JSON.parse(localStorage.getItem(LS_KEY)) || {
-  settings: {
-    totalLessons: 24,
-    chapterMap: {}
-  },
-  packs: [],
-  history: []
-};
-
-function migrateState() {
-  if (!state.settings) {
-    state.settings = { totalLessons: 24, chapterMap: {} };
-  }
-  if (!state.settings.totalLessons || state.settings.totalLessons < 1) {
-    state.settings.totalLessons = 24;
-  }
-  if (!state.settings.chapterMap) {
-    state.settings.chapterMap = {};
-  }
-  if (!Array.isArray(state.packs)) state.packs = [];
-  if (!Array.isArray(state.history)) state.history = [];
-}
-migrateState();
-
-function save() {
-  localStorage.setItem(LS_KEY, JSON.stringify(state));
-  updateStats();
-}
-
-function updateStats() {
-  byId('countPacks').textContent = state.packs.length;
-  let total = 0; state.packs.forEach(p => total += p.items.length);
-  byId('countTotalQ').textContent = total;
-  byId('countLessons').textContent = state.settings.totalLessons || 24;
-}
-
-/* ---------------- HELPERS ---------------- */
-const byId = id => document.getElementById(id);
-
-function faNormalize(s) {
-  if (!s) return "";
-  return String(s)
-    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-    .replace(/\u200c/g, " ")
-    .replace(/[ي]/g, "ی")
-    .replace(/[ك]/g, "ک")
-    .replace(/[ۀ]/g, "ه")
-    .replace(/[ؤ]/g, "و")
-    .replace(/[إأآ]/g, "ا")
-    .replace(/[^\w\sآ-ی]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
-const STOPWORDS = new Set([
-  "از","به","در","را","با","برای","که","و","یا","اما","پس","تا","این","آن","یک","دو","سه","چهار",
-  "چیست","کدام","چه","چرا","چگونه","کجا","کی","مگر","نیز","هم","همه","هر","شود","شود؟","بود","است","هست","می","شود"
-]);
-
-function tokenizeFa(s) {
-  const norm = faNormalize(s);
-  if(!norm) return [];
-  return norm.split(" ").filter(t => t.length >= 2 && !STOPWORDS.has(t));
-}
-
-function bigramSet(s) {
-  s = faNormalize(s);
-  const set = new Set();
-  for (let i=0; i<s.length-1; i++) set.add(s.slice(i,i+2));
-  return set;
-}
-
-function diceSim(a, b) {
-  const A = bigramSet(a), B = bigramSet(b);
-  if (A.size === 0 || B.size === 0) return 0;
-  let inter = 0;
-  for (const x of A) if (B.has(x)) inter++;
-  return (2 * inter) / (A.size + B.size);
-}
-
-function jaccardTokens(a, b) {
-  const ta = new Set(tokenizeFa(a));
-  const tb = new Set(tokenizeFa(b));
-  if (ta.size === 0 || tb.size === 0) return 0;
-  let inter = 0;
-  for (const x of ta) if (tb.has(x)) inter++;
-  const union = ta.size + tb.size - inter;
-  return union ? (inter/union) : 0;
-}
-
-function keywordCoverage(query, text) {
-  const q = tokenizeFa(query);
-  if(!q.length) return 0;
-  const t = new Set(tokenizeFa(text));
-  let hit = 0;
-  for (const w of q) if (t.has(w)) hit++;
-  return hit / q.length;
-}
-
-function combinedScore(query, candidate) {
-  const jac = jaccardTokens(query, candidate);
-  const dice = diceSim(query, candidate);
-  const cov = keywordCoverage(query, candidate);
-  const cap = (cov < 0.25) ? 0.75 : 1.0;
-  const score = cap * (0.55*jac + 0.30*dice + 0.15*cov);
-  return { score, parts: { jac, dice, cov } };
-}
-
-function escapeHtml(s){
-  return String(s)
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-}
-
-function shuffle(arr){
-  return [...arr].sort(() => 0.5 - Math.random());
-}
-
-function parseNumberList(text) {
-  return String(text || "")
-    .split(",")
-    .map(x => parseInt(x.trim(), 10))
-    .filter(x => !isNaN(x) && x > 0);
-}
-
-function getCategoryLabel(category) {
-  return category === "long" ? "سوالات بلند و تشریحی" : "سوالات کوتاه";
-}
-
-function getPackTitle(lesson, category) {
-  return `درس ${lesson} - ${getCategoryLabel(category)}`;
-}
-
-/* ---------------- LESSON / CHAPTER UI ---------------- */
-function populateLessonSelects() {
-  const total = state.settings.totalLessons || 24;
-
-  const lessonOptions = [`<option value="">انتخاب کنید</option>`]
-    .concat(Array.from({length: total}, (_,i) => `<option value="${i+1}">درس ${i+1}</option>`))
-    .join("");
-
-  byId('bankLessonSelect').innerHTML = lessonOptions;
-
-  const qaOptions = [`<option value="all">همه درس‌ها</option>`]
-    .concat(Array.from({length: total}, (_,i) => `<option value="${i+1}">درس ${i+1}</option>`))
-    .join("");
-
-  byId('qaLessonFilter').innerHTML = qaOptions;
-
-  const start = byId('rangeStart');
-  const end = byId('rangeEnd');
-  if(start) {
-    start.max = total;
-    if(parseInt(start.value || "1", 10) > total) start.value = 1;
-  }
-  if(end) {
-    end.max = total;
-    if(parseInt(end.value || "12", 10) > total) end.value = total;
-  }
-
-  byId('totalLessonsInput').value = total;
-}
-
-function renderChapterInputs(count) {
-  const map = state.settings.chapterMap || {};
-  let html = "";
-  for(let i=1; i<=count; i++) {
-    const current = Array.isArray(map[i]) ? map[i].join(",") : "";
-    html += `
-      <div class="chapter-box">
-        <label>فصل ${i} - شماره درس‌ها</label>
-        <input class="chapter-input" data-chapter="${i}" value="${escapeHtml(current)}" placeholder="مثلاً: 1,2,3">
-        <div class="muted small">شماره درس‌ها را با ویرگول جدا کن.</div>
-      </div>
-    `;
-  }
-  byId('chapterInputs').innerHTML = html;
-}
-
-byId('btnSaveLessonsCount').onclick = () => {
-  const n = parseInt(byId('totalLessonsInput').value || "24", 10);
-  if(isNaN(n) || n < 1) return alert("تعداد درس‌ها نامعتبر است.");
-  state.settings.totalLessons = n;
-  save();
-  populateLessonSelects();
-  alert("تعداد درس‌ها ذخیره شد.");
-};
-
-byId('btnGenerateChapters').onclick = () => {
-  const n = parseInt(byId('chapterCountInput').value || "8", 10);
-  if(isNaN(n) || n < 1) return alert("تعداد فصل‌ها نامعتبر است.");
-  renderChapterInputs(n);
-};
-
-byId('btnSaveChapters').onclick = () => {
-  const inputs = document.querySelectorAll('.chapter-input');
-  const total = state.settings.totalLessons || 24;
-  const chapterMap = {};
-
-  inputs.forEach(inp => {
-    const chapterNo = inp.dataset.chapter;
-    const vals = parseNumberList(inp.value).filter(x => x >= 1 && x <= total);
-    chapterMap[chapterNo] = [...new Set(vals)];
-  });
-
-  state.settings.chapterMap = chapterMap;
-  save();
-  alert("درس‌بندی فصل‌ها ذخیره شد.");
-};
-
-/* ---------------- MULTI-LINE PARSER ---------------- */
-function parseQAFromRaw(raw) {
-  const text = String(raw || "").replace(/\r/g, "");
-  const lines = text.split("\n");
-
-  const isQStart = (line) => /(^\s*\d+\s*)?(سوال|سؤال)\s*:\s*/i.test(line);
-  const isAStart = (line) => /^\s*(پاسخ|جواب)\s*:\s*/i.test(line);
-
-  const stripQ = (line) => line.replace(/(^\s*\d+\s*)?(سوال|سؤال)\s*:\s*/i, "").trim();
-  const stripA = (line) => line.replace(/^\s*(پاسخ|جواب)\s*:\s*/i, "").trim();
-
-  const items = [];
-  let cur = null;
-
-  function pushCur(){
-    if(!cur) return;
-    const q = cur.qLines.join("\n").trim();
-    const a = cur.aLines.join("\n").trim();
-    if(q.length < 3) return;
-    items.push({ q, a });
-  }
-
-  for (let i=0; i<lines.length; i++){
-    const line = lines[i].trim();
-    if(!line) continue;
-
-    if(isQStart(line)) {
-      pushCur();
-      cur = { qLines: [stripQ(line)], aLines: [] };
-      continue;
-    }
-
-    if(!cur) continue;
-
-    if(isAStart(line)) {
-      cur.aLines.push(stripA(line));
-      continue;
-    }
-
-    if(cur.aLines.length === 0) cur.qLines.push(line);
-    else cur.aLines.push(line);
-  }
-
-  pushCur();
-  return items;
-}
-
-/* ---------------- ANALYZER ---------------- */
-byId('btnPasteSample').onclick = () => {
-  byId('rawInput').value =
-`1 سوال: در زمان عباسیان چگونه شرایط برای تشکیل سلسله های ایرانی بوجود آمد؟
-پاسخ: خلافت عباسیان پس از یک قرن فرمانروایی، ضعیف شد و خلفا در اداره قلمرو پهناور خود ناتوان بودند. از این رو، شرایط مناسبی برای تشکیل سلسله های ایرانی به وجود آمد.
-
-2 سوال: منظور از حقوق شهروندی چیست؟
-پاسخ: مجموعه حقوق و مسئولیت‌هایی که هر فرد در جامعه دارد و قانون از آن حمایت می‌کند.`;
-};
-
-byId('btnAnalyze').onclick = () => {
-  const txt = byId('rawInput').value;
-  const lesson = parseInt(byId('bankLessonSelect').value || "", 10);
-  const category = byId('bankCategorySelect').value;
-
-  if(!lesson) return alert("اول شماره درس را انتخاب کن.");
-  if(!txt) return alert("متنی وارد نشده!");
-
-  const parsed = parseQAFromRaw(txt);
-
-  if(parsed.length === 0){
-    byId('analyzeResult').innerHTML = `<div class="muted">چیزی استخراج نشد. مطمئن شو با «سوال:» و «پاسخ:» نوشته‌ای.</div>`;
-    return;
-  }
-
-  let html = `
-    <div class="card" style="background: rgba(45,212,191,.08)">
-      <b>مسیر ذخیره:</b> ${escapeHtml(getPackTitle(lesson, category))}
-    </div>
-    <h4 style="margin:0 0 10px 0">سوالات شناسایی شده: ${parsed.length}</h4>
-  `;
-
-  parsed.forEach((it, idx) => {
-    const q = escapeHtml(it.q);
-    const a = escapeHtml(it.a || "");
-    html += `
-      <div class="card" id="temp-${idx}">
-        <div class="row" style="justify-content:space-between; align-items:flex-start">
-          <div class="qBadge">#${idx+1}</div>
-          <div class="muted small">اگر MCQ خواستی، گزینه‌ها را زیرش بنویس: هر گزینه در یک خط (۴ خط)</div>
-        </div>
-
-        <label class="small muted">متن سؤال</label>
-        <textarea class="q-val" style="min-height:70px">${q}</textarea>
-
-        <div class="row">
-          <div class="col" style="flex:1">
-            <label class="small muted">پاسخ(ها) — با کاما جدا کن</label>
-            <input value="${a}" class="a-val" placeholder="مثلاً: ضعف خلافت عباسیان, کاهش قدرت مرکزی">
-          </div>
-          <div class="col" style="width:220px">
-            <label class="small muted">نوع سؤال</label>
-            <select class="t-val">
-              <option value="blank">جای‌خالی / تشریحی کوتاه</option>
-              <option value="mcq">چهارگزینه‌ای</option>
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="field">
+            <label for="editStatus">وضعیت</label>
+            <select class="select" id="editStatus">
+              <option value="pending">در انتظار</option>
+              <option value="done">انجام‌شده</option>
+              <option value="late">با تأخیر</option>
+              <option value="undone">انجام‌نشده</option>
             </select>
           </div>
-        </div>
-
-        <div class="row">
-          <div class="col" style="flex:1">
-            <label class="small muted">گزینه‌ها (فقط برای چهارگزینه‌ای)</label>
-            <textarea class="c-val" placeholder="گزینه 1
-گزینه 2
-گزینه 3
-گزینه 4" style="min-height:90px"></textarea>
-          </div>
-          <div class="col" style="flex:1">
-            <label class="small muted">توضیح تشریحی کامل</label>
-            <textarea class="e-val" placeholder="توضیح کامل و نکات..." style="min-height:90px"></textarea>
+          <div class="field">
+            <label for="editCompletedAt">تاریخ ثبت نتیجه</label>
+            <input class="input" id="editCompletedAt" type="datetime-local" />
           </div>
         </div>
       </div>
-    `;
-  });
 
-  html += `<button class="btn ok" onclick="saveAnalyzed()">ذخیره قطعی در بانک</button>`;
-  byId('analyzeResult').innerHTML = html;
-};
+      <div class="dialog-actions">
+        <button class="btn btn-danger" id="btnDeleteTask">حذف وظیفه</button>
+        <button class="btn btn-outline" id="btnRescheduleTask">تغییر زمان کار عقب‌افتاده</button>
+        <button class="btn btn-primary" id="btnSaveTaskEdit">ذخیره تغییرات</button>
+      </div>
+    </div>
+  </div>
 
-window.saveAnalyzed = () => {
-  const lesson = parseInt(byId('bankLessonSelect').value || "", 10);
-  const category = byId('bankCategorySelect').value;
-
-  if(!lesson) return alert("شماره درس مشخص نیست.");
-
-  const cards = document.querySelectorAll('#analyzeResult .card[id^="temp-"]');
-  const items = [];
-
-  cards.forEach(c => {
-    const q = c.querySelector('.q-val')?.value?.trim() || "";
-    const type = c.querySelector('.t-val')?.value || "blank";
-    const answersRaw = c.querySelector('.a-val')?.value || "";
-    const answers = answersRaw.split(',').map(x => x.trim()).filter(Boolean);
-    const explanation = c.querySelector('.e-val')?.value?.trim() || "";
-
-    let choices = (c.querySelector('.c-val')?.value || "")
-      .split("\n").map(x => x.trim()).filter(Boolean);
-
-    let finalType = type;
-    if(finalType === "mcq" && choices.length < 4){
-      finalType = "blank";
-      choices = [];
-    }
-
-    if(q.length >= 3){
-      items.push({
-        id: Date.now() + Math.random(),
-        lesson,
-        category,
-        question: q,
-        answers: answers.length ? answers : [],
-        type: finalType,
-        explanation,
-        choices
-      });
-    }
-  });
-
-  if(items.length === 0) return alert("چیزی برای ذخیره وجود ندارد.");
-
-  const title = getPackTitle(lesson, category);
-
-  state.packs.push({
-    id: Date.now(),
-    lesson,
-    category,
-    title,
-    items
-  });
-
-  save();
-  renderPacks();
-  alert(`ذخیره شد در: ${title}`);
-};
-
-/* ---------------- BANK RENDERING ---------------- */
-function renderPacks() {
-  const container = byId('packsList');
-  if(state.packs.length === 0){
-    container.innerHTML = `<div class="muted">هنوز پکی ذخیره نشده.</div>`;
-    return;
-  }
-
-  container.innerHTML = state.packs.map(p => `
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
+  <div id="statusDialogBackdrop" class="dialog-backdrop">
+    <div class="dialog">
+      <div class="dialog-header">
         <div>
-          <b>${escapeHtml(p.title)} (${p.items.length} سوال)</b><br>
-          <span class="muted small">دسته: ${escapeHtml(getCategoryLabel(p.category || "short"))}</span><br>
-          <span class="muted small">نمونه: ${escapeHtml((p.items[0]?.question || "").slice(0, 60))}${(p.items[0]?.question||"").length>60?"...":""}</span>
+          <h3 class="dialog-title">ثبت نتیجه انجام وظیفه</h3>
+          <p class="dialog-subtitle">پس از عبور از موعد، وضعیت نهایی وظیفه را مشخص نمایید.</p>
         </div>
-        <div class="row">
-          <button class="btn ghost" style="padding:6px 10px" onclick="openPack(${p.id})">مشاهده</button>
-          <button class="btn danger" style="padding:6px 10px" onclick="deletePack(${p.id})">حذف</button>
+        <button class="btn btn-outline" id="btnCloseStatusDialog">بستن</button>
+      </div>
+      <div class="dialog-body">
+        <div class="notice info" id="statusDialogTaskInfo">—</div>
+        <div class="section-divider"></div>
+        <div class="legend">
+          <span class="legend-item">انجام‌شده: تیک سبز</span>
+          <span class="legend-item">با تأخیر: علامت هشدار</span>
+          <span class="legend-item">انجام‌نشده: ثبت در بخش مربوط</span>
         </div>
       </div>
-      <div id="pack-${p.id}" style="display:none; margin-top:10px"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-danger" id="btnMarkUndone">انجام‌نشده</button>
+        <button class="btn btn-warning" id="btnMarkLate">با تأخیر</button>
+        <button class="btn btn-success" id="btnMarkDone">انجام‌شده</button>
+      </div>
     </div>
-  `).join('');
-}
+  </div>
 
-window.openPack = (id) => {
-  const p = state.packs.find(x => x.id === id);
-  const box = byId(`pack-${id}`);
-  if(!p || !box) return;
-  const shown = box.style.display !== "none";
-  if(shown){ box.style.display = "none"; box.innerHTML = ""; return; }
+  <input id="importFileInput" type="file" accept="application/json" class="hidden" />
 
-  box.style.display = "block";
-  box.innerHTML = p.items.slice(0, 8).map((it, i) => `
-    <div class="card" style="margin:10px 0; background: rgba(0,0,0,.15)">
-      <div class="row" style="justify-content:space-between">
-        <b>${i+1}. ${escapeHtml(it.question)}</b>
-        <span class="qBadge">${it.type}</span>
-      </div>
-      <div class="muted small">درس ${it.lesson || p.lesson || "-"}</div>
-      <div class="muted small">پاسخ‌ها: ${escapeHtml((it.answers||[]).join(" / ")) || "—"}</div>
-      ${it.explanation ? `<div class="muted small" style="margin-top:6px">توضیح: ${escapeHtml(it.explanation).slice(0,160)}${it.explanation.length>160?"...":""}</div>` : ""}
-    </div>
-  `).join('') + (p.items.length>8 ? `<div class="muted small">... و ${p.items.length-8} سوال دیگر</div>` : "");
-};
+  <script>
+    (function () {
+      "use strict";
 
-window.deletePack = id => {
-  state.packs = state.packs.filter(p => p.id !== id);
-  save(); renderPacks();
-};
+      const STORAGE_KEYS = {
+        users: "task_manager_users_v1",
+        tasks: "task_manager_tasks_v1",
+        session: "task_manager_session_v1",
+        settings: "task_manager_settings_v1",
+        meta: "task_manager_meta_v1"
+      };
 
-byId('btnClearAll').onclick = () => {
-  if(confirm("مطمئنی؟ همه چی پاک می‌شه!")) {
-    state = {
-      settings: { totalLessons: 24, chapterMap: {} },
-      packs: [],
-      history: []
-    };
-    save();
-    populateLessonSelects();
-    renderChapterInputs(parseInt(byId('chapterCountInput').value || "8", 10));
-    renderPacks();
-    alert("کل دیتابیس پاک شد.");
-  }
-};
+      const DEFAULT_USERS = [
+        { username: "arash", password: "Arash@1234", role: "manager", mustChangePassword: false, createdAt: null },
+        { username: "kiarash", password: "Kiarash@1234", role: "staff", mustChangePassword: false, createdAt: null },
+        { username: "yeganeh", password: "Yeganeh@1234", role: "staff", mustChangePassword: false, createdAt: null }
+      ];
 
-/* ---------------- Export / Import ---------------- */
-byId('btnExport').onclick = () => {
-  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "social8-db-v22.json";
-  a.click();
-  URL.revokeObjectURL(url);
-};
+      const DEFAULT_SETTINGS = {
+        notificationsEnabled: false,
+        autoOpenStatusDialog: true,
+        theme: "default"
+      };
 
-byId('btnImport').onclick = async () => {
-  const inp = document.createElement("input");
-  inp.type = "file";
-  inp.accept = "application/json";
-  inp.onchange = async () => {
-    const f = inp.files?.[0];
-    if(!f) return;
-    const txt = await f.text();
-    try{
-      const obj = JSON.parse(txt);
-      if(!obj || !Array.isArray(obj.packs)) throw new Error("فرمت نامعتبر");
-      state = obj;
-      migrateState();
-      save();
-      populateLessonSelects();
+      const state = {
+        users: [],
+        tasks: [],
+        currentUser: null,
+        currentTaskView: "all",
+        editingTaskId: null,
+        pendingStatusTaskId: null,
+        remindersCache: [],
+        lastSavedAt: null
+      };
 
-      const chapterCount = Math.max(
-        parseInt(byId('chapterCountInput').value || "8", 10),
-        Object.keys(state.settings.chapterMap || {}).length || 1
-      );
-      byId('chapterCountInput').value = chapterCount;
-      renderChapterInputs(chapterCount);
-      renderPacks();
-      alert("ورود موفق بود.");
-    }catch(e){
-      alert("خطا در ورود: " + e.message);
-    }
-  };
-  inp.click();
-};
+      const el = {};
 
-/* ---------------- QA SEARCH ---------------- */
-function getAllQuestions() {
-  let all = [];
-  state.packs.forEach(p => all = all.concat((p.items || []).map(it => ({
-    ...it,
-    lesson: it.lesson || p.lesson || null,
-    category: it.category || p.category || "short"
-  }))));
-  return all;
-}
+      function cacheElements() {
+        const ids = [
+          "loginView", "appView", "loginUsername", "loginPassword", "btnLogin", "btnLogout",
+          "currentUserLabel", "storageLabel", "todayLabel", "totalTasksLabel", "upcomingTasksLabel",
+          "overdueTasksLabel", "adherenceLabel", "kpiToday", "kpiFuture", "kpiOverdue", "kpiCost",
+          "doneCount", "lateCount", "undoneCount", "adherenceBar", "timelineFuture", "reminderList",
+          "endOfDaySummary", "taskTitle", "taskAssignee", "taskDate", "taskTime", "taskType",
+          "taskCost", "taskDescription", "taskReminderMode", "taskPriority", "taskCategory",
+          "btnAddTask", "btnClearTaskForm", "searchQuery", "filterAssignee", "filterStatus",
+          "filterType", "filterDate", "taskList", "dailyReportTable", "monthlyPlanned",
+          "monthlyCompleted", "monthlyProgress", "monthlyTrendNotice", "monthlyMetricsTable",
+          "usersList", "newUserName", "newUserPassword", "btnAddUser", "btnExportData",
+          "btnImportData", "btnSeedSample", "btnResetAll", "sysTotalTasks", "sysTotalUsers",
+          "sysLastSaved", "taskDialogBackdrop", "dialogTitle", "dialogSubtitle", "btnCloseDialog",
+          "editTitle", "editAssignee", "editDate", "editTime", "editType", "editCost",
+          "editDescription", "editReminderMode", "editPriority", "editCategory", "editStatus",
+          "editCompletedAt", "btnDeleteTask", "btnRescheduleTask", "btnSaveTaskEdit",
+          "statusDialogBackdrop", "btnCloseStatusDialog", "statusDialogTaskInfo", "btnMarkUndone",
+          "btnMarkLate", "btnMarkDone", "importFileInput", "btnOpenSettings"
+        ];
 
-function commonKeywords(query, candidate, max=10){
-  const q = new Set(tokenizeFa(query));
-  const c = new Set(tokenizeFa(candidate));
-  return [...q].filter(x => c.has(x)).slice(0, max);
-}
+        ids.forEach(function (id) {
+          el[id] = document.getElementById(id);
+        });
 
-function runQASearch(query) {
-  const allQ = getAllQuestions();
-  const threshold = parseFloat(byId('qaThreshold').value);
-  const lessonFilter = byId('qaLessonFilter').value;
-  const categoryFilter = byId('qaCategoryFilter').value;
+        el.mainNav = document.getElementById("mainNav");
+        el.pages = Array.from(document.querySelectorAll(".page"));
+        el.navButtons = Array.from(document.querySelectorAll("#mainNav button[data-page]"));
+        el.taskViewTabs = Array.from(document.querySelectorAll(".tab[data-task-view]"));
+      }
 
-  let filtered = allQ;
-
-  if(lessonFilter !== "all") {
-    filtered = filtered.filter(x => String(x.lesson) === String(lessonFilter));
-  }
-
-  if(categoryFilter !== "all") {
-    filtered = filtered.filter(x => x.category === categoryFilter);
-  }
-
-  if(filtered.length === 0) {
-    byId('qaResultsBox').innerHTML = `<div class="muted">در این فیلترها سوالی پیدا نشد.</div>`;
-    return;
-  }
-
-  if(!query || query.trim().length < 3){
-    byId('qaResultsBox').innerHTML = `<div class="muted">حداقل ۳ کاراکتر وارد کن.</div>`;
-    return;
-  }
-
-  const scored = filtered.map(item => {
-    const calc = combinedScore(query, item.question || "");
-    return { item, score: calc.score, parts: calc.parts };
-  })
-  .filter(x => x.score >= threshold)
-  .sort((a,b) => b.score - a.score)
-  .slice(0, 5);
-
-  if(scored.length === 0){
-    byId('qaResultsBox').innerHTML = `
-      <div class="card">
-        <b>چیزی پیدا نشد.</b>
-        <div class="muted small" style="margin-top:8px">
-          پیشنهاد: آستانه را پایین‌تر بگذار یا سؤال را با کلمات کلیدی‌تر بنویس.
-        </div>
-      </div>`;
-    return;
-  }
-
-  byId('qaResultsBox').innerHTML = scored.map(s => {
-    const common = commonKeywords(query, s.item.question);
-    const answers = (s.item.answers || []).filter(Boolean);
-    const exp = s.item.explanation || "";
-    return `
-      <div class="card" style="border-right: 4px solid var(--ok)">
-        <div class="row" style="justify-content:space-between">
-          <div class="qBadge">امتیاز: ${(s.score*100).toFixed(0)}%</div>
-          <div class="muted small">درس ${s.item.lesson || "-"} | ${escapeHtml(getCategoryLabel(s.item.category || "short"))}</div>
-        </div>
-
-        <p style="margin:10px 0 6px 0"><b>سوال مشابه:</b> ${escapeHtml(s.item.question)}</p>
-
-        ${common.length ? `<div class="kws">${common.map(w=>`<span class="kw">${escapeHtml(w)}</span>`).join('')}</div>` : `<div class="muted small">کلمه کلیدی مشترک قابل نمایش نیست.</div>`}
-
-        <div class="hr"></div>
-
-        <p style="margin:0 0 6px 0"><b>پاسخ کوتاه:</b> ${answers.length ? escapeHtml(answers.join(" / ")) : "<span class='muted'>پاسخ کوتاه ثبت نشده.</span>"}</p>
-
-        <div class="muted small" style="background: rgba(0,0,0,.25); padding:10px; border-radius:10px; border:1px solid var(--border)">
-          <b>توضیح تشریحی:</b><br>
-          ${exp ? escapeHtml(exp).replace(/\n/g,"<br>") : "توضیحی ثبت نشده."}
-        </div>
-
-        <div class="row" style="margin-top:10px">
-          <button class="btn ghost" onclick="useThisQuestion('${String(s.item.id)}')">افزودن به پک فوری</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-window.useThisQuestion = (idStr) => {
-  const id = parseFloat(idStr);
-  const all = getAllQuestions();
-  const q = all.find(x => x.id === id);
-  if(!q) return alert("پیدا نشد.");
-
-  state.packs.push({
-    id: Date.now(),
-    lesson: q.lesson || 0,
-    category: q.category || "short",
-    title: `پک فوری - درس ${q.lesson || "-"}`,
-    items: [q]
-  });
-  save();
-  renderPacks();
-  alert("به بانک اضافه شد.");
-};
-
-byId('btnQASearch').onclick = () => runQASearch(byId('qaSearchInput').value);
-byId('qaSearchInput').addEventListener('keydown', (e) => {
-  if(e.key === "Enter") runQASearch(byId('qaSearchInput').value);
-});
-byId('btnQAReset').onclick = () => {
-  byId('qaSearchInput').value = "";
-  byId('qaResultsBox').innerHTML = "";
-};
-
-/* ---------------- EXAM ENGINE ---------------- */
-let activeExam = { questions: [], startTime: 0, timer: null };
-
-byId('examMode').onchange = () => {
-  const mode = byId('examMode').value;
-  byId('rangeBox').style.display = mode === "range" ? "flex" : "none";
-  byId('chaptersBox').style.display = mode === "chapters" ? "flex" : "none";
-};
-
-byId('btnStartBuild').onclick = () => {
-  let pool = getAllQuestions();
-  if(pool.length === 0) return alert("بانک سوالات خالی است!");
-
-  const mode = byId('examMode').value;
-  const categoryFilter = byId('examCategoryFilter').value;
-
-  if(categoryFilter !== "all") {
-    pool = pool.filter(q => q.category === categoryFilter);
-  }
-
-  if(mode === "range") {
-    const start = parseInt(byId('rangeStart').value || "1", 10);
-    const end = parseInt(byId('rangeEnd').value || String(state.settings.totalLessons || 24), 10);
-    const min = Math.min(start, end);
-    const max = Math.max(start, end);
-    pool = pool.filter(q => q.lesson >= min && q.lesson <= max);
-  }
-
-  if(mode === "chapters") {
-    const selected = parseNumberList(byId('selectedChaptersInput').value);
-    if(selected.length === 0) return alert("شماره فصل‌ها را وارد کن. مثلاً: 1,3");
-    const lessonSet = new Set();
-    selected.forEach(ch => {
-      const lessons = state.settings.chapterMap[String(ch)] || state.settings.chapterMap[ch] || [];
-      lessons.forEach(l => lessonSet.add(l));
-    });
-    if(lessonSet.size === 0) {
-      return alert("برای فصل‌های انتخابی، در تنظیمات هنوز درسی ثبت نشده.");
-    }
-    pool = pool.filter(q => lessonSet.has(q.lesson));
-  }
-
-  if(pool.length === 0) return alert("با این فیلترها سوالی برای آزمون پیدا نشد.");
-
-  const count = Math.max(1, parseInt(byId('qCount').value || "10", 10));
-  activeExam.questions = shuffle(pool).slice(0, Math.min(count, pool.length));
-  activeExam.startTime = Date.now();
-
-  const modeTitle = ({
-    all: "آزمون از همه درس‌ها",
-    range: "آزمون از بازه درس‌ها",
-    chapters: "آزمون فصل‌های انتخابی"
-  })[mode] || "آزمون";
-
-  byId('examTitleHead').textContent = modeTitle;
-  showView('exam');
-  renderExam();
-  startTimer(Math.max(1, parseInt(byId('qTime').value || "15", 10)));
-};
-
-function renderExam() {
-  byId('examContainer').innerHTML = activeExam.questions.map((q, idx) => {
-    const isMCQ = (q.type === 'mcq' && Array.isArray(q.choices) && q.choices.length >= 4);
-    const choices = isMCQ ? q.choices.slice(0,4) : [];
-    return `
-      <div class="card q-block" data-id="${q.id}">
-        <div class="row" style="justify-content:space-between">
-          <b>${idx+1}. ${escapeHtml(q.question)}</b>
-          <span class="qBadge">درس ${q.lesson || "-"} | ${isMCQ ? "mcq" : "blank"}</span>
-        </div>
-        ${!isMCQ ?
-          `<input class="user-ans" placeholder="پاسخ را اینجا بنویسید..." style="margin-top:10px">` :
-          `<div class="col" style="margin-top:10px">
-            ${choices.map((opt, j) =>
-              `<label class="choice-item">
-                 <input type="radio" name="q-${idx}" value="${escapeHtml(opt)}">
-                 ${escapeHtml(opt)}
-               </label>`
-            ).join('')}
-          </div>`
+      function initStorage() {
+        if (!readStorage(STORAGE_KEYS.users)) {
+          const users = DEFAULT_USERS.map(function (user) {
+            return {
+              ...user,
+              createdAt: nowIso()
+            };
+          });
+          writeStorage(STORAGE_KEYS.users, users);
         }
-      </div>
-    `;
-  }).join('');
-}
 
-function startTimer(mins) {
-  let sec = mins * 60;
-  clearInterval(activeExam.timer);
-  const tick = () => {
-    const m = Math.floor(sec/60), s = sec%60;
-    byId('timer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    sec--;
-    if(sec < 0) submitExam();
-  };
-  tick();
-  activeExam.timer = setInterval(tick, 1000);
-}
+        if (!readStorage(STORAGE_KEYS.tasks)) {
+          writeStorage(STORAGE_KEYS.tasks, []);
+        }
 
-function submitExam() {
-  clearInterval(activeExam.timer);
-  const blocks = document.querySelectorAll('.q-block');
-  let correct = 0;
-  let detailsHtml = "";
+        if (!readStorage(STORAGE_KEYS.settings)) {
+          writeStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
+        }
 
-  activeExam.questions.forEach((q, idx) => {
-    const block = blocks[idx];
-    const isMCQ = (q.type === 'mcq' && Array.isArray(q.choices) && q.choices.length >= 4);
-    let userAns = "";
+        if (!readStorage(STORAGE_KEYS.meta)) {
+          writeStorage(STORAGE_KEYS.meta, { lastSavedAt: nowIso() });
+        }
+      }
 
-    if(isMCQ) userAns = (block.querySelector('input:checked')?.value || "");
-    else userAns = (block.querySelector('.user-ans')?.value || "");
+      function readStorage(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+          console.error("Storage read error:", error);
+          return null;
+        }
+      }
 
-    const answers = (q.answers || []).filter(Boolean);
-    let isCorrect = false;
+      function writeStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+        const meta = readStorage(STORAGE_KEYS.meta) || {};
+        meta.lastSavedAt = nowIso();
+        localStorage.setItem(STORAGE_KEYS.meta, JSON.stringify(meta));
+        state.lastSavedAt = meta.lastSavedAt;
+      }
 
-    if(answers.length){
-      const best = answers.map(a => combinedScore(userAns, a).score).sort((a,b)=>b-a)[0] || 0;
-      isCorrect = best >= 0.38;
-    }
+      function loadState() {
+        state.users = readStorage(STORAGE_KEYS.users) || [];
+        state.tasks = readStorage(STORAGE_KEYS.tasks) || [];
+        state.currentUser = readStorage(STORAGE_KEYS.session) || null;
+        const meta = readStorage(STORAGE_KEYS.meta) || {};
+        state.lastSavedAt = meta.lastSavedAt || null;
+      }
 
-    if(isCorrect) correct++;
+      function saveTasks() {
+        writeStorage(STORAGE_KEYS.tasks, state.tasks);
+      }
 
-    detailsHtml += `
-      <div class="card" style="border-right: 5px solid ${isCorrect ? 'var(--ok)' : 'var(--bad)'}">
-        <b>${idx+1}. ${escapeHtml(q.question)}</b><br>
-        <span class="muted small">درس ${q.lesson || "-"} | ${escapeHtml(getCategoryLabel(q.category || "short"))}</span><br>
-        <span class="small ${isCorrect ? '' : 'muted'}">پاسخ شما: ${escapeHtml(userAns || 'بدون پاسخ')}</span><br>
-        <span class="muted small">پاسخ صحیح: ${escapeHtml(answers.join(' / ')) || "—"}</span>
-        ${q.explanation ? `<div class="muted small" style="margin-top:6px">${escapeHtml(q.explanation).slice(0,220)}${q.explanation.length>220?"...":""}</div>` : ""}
-      </div>`;
-  });
+      function saveUsers() {
+        writeStorage(STORAGE_KEYS.users, state.users);
+      }
 
-  const percent = activeExam.questions.length ? (correct / activeExam.questions.length) * 100 : 0;
-  byId('reportSummary').innerHTML = `
-    <div class="card" style="text-align:center; background: rgba(90,167,255,.20); border-color: rgba(90,167,255,.35)">
-      <h1 style="margin:0">${percent.toFixed(0)}%</h1>
-      <p style="margin:6px 0 0 0">تعداد پاسخ‌های صحیح: ${correct} از ${activeExam.questions.length}</p>
-    </div>`;
-  byId('reportDetails').innerHTML = detailsHtml;
-  showView('report');
-}
-byId('btnSubmitExam').onclick = submitExam;
+      function saveSession() {
+        writeStorage(STORAGE_KEYS.session, state.currentUser);
+      }
 
-/* ---------------- UI NAVIGATION ---------------- */
-function showView(v) {
-  document.querySelectorAll('main section').forEach(s => s.style.display = 'none');
-  byId('view-' + v).style.display = 'block';
-  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
-}
-byId('nav').onclick = e => { if(e.target?.dataset?.view) showView(e.target.dataset.view); };
+      function clearSession() {
+        localStorage.removeItem(STORAGE_KEYS.session);
+        state.currentUser = null;
+      }
 
-/* ---------------- INIT ---------------- */
-updateStats();
-populateLessonSelects();
+      function nowIso() {
+        return new Date().toISOString();
+      }
 
-const initialChapterCount = Math.max(
-  parseInt(byId('chapterCountInput').value || "8", 10),
-  Object.keys(state.settings.chapterMap || {}).length || 1
-);
-byId('chapterCountInput').value = initialChapterCount;
-renderChapterInputs(initialChapterCount);
+      function uid(prefix) {
+        return prefix + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+      }
 
-renderPacks();
-</script>
+      function toNumber(value) {
+        const n = Number(value);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatNumber(value) {
+        return new Intl.NumberFormat("fa-IR").format(toNumber(value));
+      }
+
+      function formatDate(isoDate) {
+        if (!isoDate) return "—";
+        const date = new Date(isoDate + "T00:00:00");
+        if (Number.isNaN(date.getTime())) return isoDate;
+        return new Intl.DateTimeFormat("fa-IR", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        }).format(date);
+      }
+
+      function formatTime(time) {
+        return time || "—";
+      }
+
+      function formatDateTime(dateStr, timeStr) {
+        if (!dateStr) return "—";
+        return formatDate(dateStr) + " - " + formatTime(timeStr);
+      }
+
+      function formatDateTimeLocal(iso) {
+        if (!iso) return "—";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "—";
+        return new Intl.DateTimeFormat("fa-IR", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(d);
+      }
+
+      function todayYmd() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function dateTimeFromTask(task) {
+        const datePart = task.date || todayYmd();
+        const timePart = task.time || "00:00";
+        return new Date(datePart + "T" + timePart + ":00");
+      }
+
+      function isOverdue(task) {
+        if (task.status === "done") return false;
+        const due = dateTimeFromTask(task).getTime();
+        return Date.now() > due;
+      }
+
+      function isFuture(task) {
+        return dateTimeFromTask(task).getTime() > Date.now();
+      }
+
+      function isToday(task) {
+        return task.date === todayYmd();
+      }
+
+      function statusLabel(status) {
+        switch (status) {
+          case "done":
+            return "انجام‌شده";
+          case "late":
+            return "با تأخیر";
+          case "undone":
+            return "انجام‌نشده";
+          default:
+            return "در انتظار";
+        }
+      }
+
+      function statusBadgeClass(status) {
+        switch (status) {
+          case "done":
+            return "done";
+          case "late":
+            return "late";
+          case "undone":
+            return "undone";
+          default:
+            return "pending";
+        }
+      }
+
+      function priorityLabel(priority) {
+        switch (priority) {
+          case "high":
+            return "بالا";
+          case "critical":
+            return "فوری";
+          default:
+            return "عادی";
+        }
+      }
+
+      function categoryLabel(category) {
+        switch (category) {
+          case "finance":
+            return "مالی";
+          case "operations":
+            return "عملیاتی";
+          case "reporting":
+            return "گزارش‌گیری";
+          default:
+            return "عمومی";
+        }
+      }
+
+      function typeLabel(type) {
+        switch (type) {
+          case "daily":
+            return "روزانه";
+          case "weekly":
+            return "هفتگی";
+          case "monthly":
+            return "ماهانه";
+          default:
+            return "یک‌باره";
+        }
+      }
+
+      function roleLabel(role) {
+        return role === "manager" ? "مدیر" : "کاربر";
+      }
+
+      function calculateAdherence() {
+        const finalTasks = state.tasks.filter(function (task) {
+          return ["done", "late", "undone"].includes(task.status);
+        });
+        if (!finalTasks.length) return 0;
+        const doneCount = finalTasks.filter(function (task) {
+          return task.status === "done";
+        }).length;
+        return Math.round((doneCount / finalTasks.length) * 100);
+      }
+
+      function getTasksByMonth(date = new Date()) {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        return state.tasks.filter(function (task) {
+          const d = new Date((task.date || todayYmd()) + "T00:00:00");
+          return d.getFullYear() === year && d.getMonth() === month;
+        });
+      }
+
+      function diffDays(targetDateStr) {
+        const start = new Date(todayYmd() + "T00:00:00");
+        const target = new Date(targetDateStr + "T00:00:00");
+        const ms = target.getTime() - start.getTime();
+        return Math.round(ms / 86400000);
+      }
+
+      function getReminderType(task) {
+        const days = diffDays(task.date);
+        if (days === 3) return "سه روز تا موعد";
+        if (days === 1) return "یک روز تا موعد";
+        if (days === 0) return "امروز موعد انجام است";
+        if (days < 0 && task.status === "pending") return "موعد عبور کرده است";
+        return null;
+      }
+
+      function reminderText(task) {
+        const type = getReminderType(task);
+        if (!type) return null;
+        return type + " | " + task.title + " | مسئول: " + task.assignee;
+      }
+
+      function buildReminderCache() {
+        state.remindersCache = state.tasks
+          .map(function (task) {
+            return {
+              id: task.id,
+              text: reminderText(task),
+              type: getReminderType(task)
+            };
+          })
+          .filter(function (item) {
+            return Boolean(item.text);
+          });
+      }
+
+      function notifyBrowser(title, body) {
+        const settings = readStorage(STORAGE_KEYS.settings) || DEFAULT_SETTINGS;
+        if (!settings.notificationsEnabled) return;
+
+        if (!("Notification" in window)) return;
+
+        if (Notification.permission === "granted") {
+          new Notification(title, { body: body, dir: "rtl" });
+        }
+      }
+
+      function requestNotificationPermissionIfNeeded() {
+        if (!("Notification" in window)) return;
+        const settings = readStorage(STORAGE_KEYS.settings) || DEFAULT_SETTINGS;
+        if (settings.notificationsEnabled && Notification.permission === "default") {
+          Notification.requestPermission().catch(function () {});
+        }
+      }
+
+      function showLogin() {
+        el.loginView.classList.remove("hidden");
+        el.appView.classList.add("hidden");
+      }
+
+      function showApp() {
+        el.loginView.classList.add("hidden");
+        el.appView.classList.remove("hidden");
+      }
+
+      function populateAssigneeOptions() {
+        const options = state.users.map(function (user) {
+          return '<option value="' + escapeHtml(user.username) + '">' + escapeHtml(user.username) + "</option>";
+        }).join("");
+
+        el.taskAssignee.innerHTML = options;
+        el.editAssignee.innerHTML = options;
+        el.filterAssignee.innerHTML = '<option value="">همه</option>' + options;
+      }
+
+      function renderSessionInfo() {
+        el.currentUserLabel.textContent = state.currentUser ? state.currentUser.username : "—";
+        el.storageLabel.textContent = "localStorage";
+      }
+
+      function switchPage(pageId) {
+        el.pages.forEach(function (page) {
+          page.classList.toggle("active", page.id === pageId);
+        });
+
+        el.navButtons.forEach(function (button) {
+          button.classList.toggle("active", button.dataset.page === pageId);
+        });
+      }
+
+      function renderHeader() {
+        el.todayLabel.textContent = formatDate(todayYmd());
+        el.totalTasksLabel.textContent = formatNumber(state.tasks.length);
+        el.upcomingTasksLabel.textContent = formatNumber(state.tasks.filter(isFuture).length);
+        el.overdueTasksLabel.textContent = formatNumber(state.tasks.filter(function (task) {
+          return isOverdue(task) && task.status === "pending";
+        }).length);
+        el.adherenceLabel.textContent = formatNumber(calculateAdherence()) + "%";
+      }
+
+      function renderKpis() {
+        const todayTasks = state.tasks.filter(isToday).length;
+        const futureTasks = state.tasks.filter(isFuture).length;
+        const overdueTasks = state.tasks.filter(function (task) {
+          return isOverdue(task) && task.status === "pending";
+        }).length;
+        const totalCost = state.tasks.reduce(function (sum, task) {
+          return sum + toNumber(task.cost);
+        }, 0);
+
+        el.kpiToday.textContent = formatNumber(todayTasks);
+        el.kpiFuture.textContent = formatNumber(futureTasks);
+        el.kpiOverdue.textContent = formatNumber(overdueTasks);
+        el.kpiCost.textContent = formatNumber(totalCost);
+      }
+
+      function renderStatusSummary() {
+        const done = state.tasks.filter(function (task) { return task.status === "done"; }).length;
+        const late = state.tasks.filter(function (task) { return task.status === "late"; }).length;
+        const undone = state.tasks.filter(function (task) { return task.status === "undone"; }).length;
+        const adherence = calculateAdherence();
+
+        el.doneCount.textContent = formatNumber(done);
+        el.lateCount.textContent = formatNumber(late);
+        el.undoneCount.textContent = formatNumber(undone);
+        el.adherenceBar.style.width = adherence + "%";
+      }
+
+      function renderTimeline() {
+        const futureTasks = state.tasks
+          .filter(function (task) {
+            return isFuture(task) && task.status === "pending";
+          })
+          .sort(function (a, b) {
+            return dateTimeFromTask(a) - dateTimeFromTask(b);
+          })
+          .slice(0, 8);
+
+        if (!futureTasks.length) {
+          el.timelineFuture.innerHTML = '<div class="empty-state">در حال حاضر وظیفه آینده‌ای برای نمایش ثبت نشده است.</div>';
+          return;
+        }
+
+        el.timelineFuture.innerHTML = futureTasks.map(function (task) {
+          const days = diffDays(task.date);
+          const dayText = days === 0 ? "امروز" : (days > 0 ? days + " روز دیگر" : Math.abs(days) + " روز گذشته");
+          return (
+            '<div class="timeline-item">' +
+              "<div>" +
+                "<strong>" + escapeHtml(task.title) + "</strong>" +
+                "<small>مسئول: " + escapeHtml(task.assignee) + " | " + formatDateTime(task.date, task.time) + "</small>" +
+              "</div>" +
+              '<div class="small">' + escapeHtml(dayText) + "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderReminders() {
+        buildReminderCache();
+
+        if (!state.remindersCache.length) {
+          el.reminderList.innerHTML = '<div class="empty-state">در حال حاضر یادآوری فعالی برای نمایش وجود ندارد.</div>';
+          return;
+        }
+
+        el.reminderList.innerHTML = state.remindersCache.map(function (reminder) {
+          return '<div class="notice info">' + escapeHtml(reminder.text) + "</div>";
+        }).join("");
+      }
+
+      function renderEndOfDaySummary() {
+        const todayTasks = state.tasks.filter(isToday);
+        if (!todayTasks.length) {
+          el.endOfDaySummary.innerHTML = '<div class="empty-state">برای امروز وظیفه‌ای ثبت نشده است.</div>';
+          return;
+        }
+
+        const done = todayTasks.filter(function (task) { return task.status === "done"; }).length;
+        const late = todayTasks.filter(function (task) { return task.status === "late"; }).length;
+        const undone = todayTasks.filter(function (task) { return task.status === "undone"; }).length;
+        const pending = todayTasks.filter(function (task) { return task.status === "pending"; }).length;
+
+        el.endOfDaySummary.innerHTML = [
+          '<div class="notice success">انجام‌شده: ' + formatNumber(done) + "</div>",
+          '<div class="notice warning">با تأخیر: ' + formatNumber(late) + "</div>",
+          '<div class="notice">انجام‌نشده: ' + formatNumber(undone) + "</div>",
+          '<div class="notice info">در انتظار: ' + formatNumber(pending) + "</div>"
+        ].join("");
+      }
+
+      function getFilteredTasks() {
+        const query = (el.searchQuery.value || "").trim().toLowerCase();
+        const assignee = el.filterAssignee.value;
+        const status = el.filterStatus.value;
+        const type = el.filterType.value;
+        const date = el.filterDate.value;
+
+        return state.tasks.filter(function (task) {
+          const matchesQuery =
+            !query ||
+            task.title.toLowerCase().includes(query) ||
+            (task.description || "").toLowerCase().includes(query) ||
+            (task.assignee || "").toLowerCase().includes(query);
+
+          const matchesAssignee = !assignee || task.assignee === assignee;
+          const matchesStatus = !status || task.status === status;
+          const matchesType = !type || task.type === type;
+          const matchesDate = !date || task.date === date;
+
+          let matchesView = true;
+          switch (state.currentTaskView) {
+            case "today":
+              matchesView = isToday(task);
+              break;
+            case "future":
+              matchesView = isFuture(task) && task.status === "pending";
+              break;
+            case "overdue":
+              matchesView = isOverdue(task) && task.status === "pending";
+              break;
+            case "done":
+              matchesView = task.status === "done";
+              break;
+            case "undone":
+              matchesView = task.status === "undone";
+              break;
+            default:
+              matchesView = true;
+          }
+
+          return matchesQuery && matchesAssignee && matchesStatus && matchesType && matchesDate && matchesView;
+        }).sort(function (a, b) {
+          return dateTimeFromTask(a) - dateTimeFromTask(b);
+        });
+      }
+
+      function taskStatusDecor(task) {
+        if (task.status === "done") {
+          return '<div class="status-box status-done">✅ انجام‌شده</div>';
+        }
+        if (task.status === "late") {
+          return '<div class="status-box status-late">⚠️ با تأخیر</div>';
+        }
+        if (task.status === "undone") {
+          return '<div class="status-box status-undone">⛔ انجام‌نشده</div>';
+        }
+        if (isOverdue(task)) {
+          return '<div class="status-box status-undone">⏰ عبور از موعد</div>';
+        }
+        return '<div class="status-box status-upcoming">🔵 در انتظار</div>';
+      }
+
+      function renderTaskList() {
+        const tasks = getFilteredTasks();
+
+        if (!tasks.length) {
+          el.taskList.innerHTML = '<div class="empty-state">هیچ موردی با فیلترهای انتخاب‌شده یافت نشد.</div>';
+          return;
+        }
+
+        el.taskList.innerHTML = tasks.map(function (task) {
+          const overdue = isOverdue(task) && task.status === "pending";
+          const statusBadge = '<span class="badge-status ' + statusBadgeClass(task.status) + '">' + escapeHtml(statusLabel(task.status)) + "</span>";
+
+          return (
+            '<div class="task-item" data-task-id="' + escapeHtml(task.id) + '">' +
+              "<div>" +
+                '<div class="task-title-row">' +
+                  '<div style="min-width:0;">' +
+                    '<h4 class="task-title">' + escapeHtml(task.title) + "</h4>" +
+                    statusBadge +
+                  "</div>" +
+                "</div>" +
+                '<div class="task-meta">' +
+                  '<span class="meta-pill">' + escapeHtml(task.assignee) + "</span>" +
+                  '<span class="meta-pill gray">' + escapeHtml(typeLabel(task.type)) + "</span>" +
+                  '<span class="meta-pill gray">' + escapeHtml(categoryLabel(task.category)) + "</span>" +
+                  '<span class="meta-pill gray">' + escapeHtml(priorityLabel(task.priority)) + "</span>" +
+                  '<span class="meta-pill green">هزینه: ' + formatNumber(task.cost) + "</span>" +
+                  (overdue ? '<span class="meta-pill red">عقب‌افتاده</span>' : '<span class="meta-pill yellow">موعد: ' + escapeHtml(formatDateTime(task.date, task.time)) + "</span>") +
+                "</div>" +
+                '<p class="task-desc">' + escapeHtml(task.description || "بدون توضیح تکمیلی") + "</p>" +
+                taskStatusDecor(task) +
+              "</div>" +
+              '<div class="task-actions">' +
+                '<button class="btn btn-outline" data-action="edit" data-id="' + escapeHtml(task.id) + '">ویرایش</button>' +
+                '<button class="btn btn-success" data-action="done" data-id="' + escapeHtml(task.id) + '">ثبت انجام</button>' +
+                '<button class="btn btn-warning" data-action="late" data-id="' + escapeHtml(task.id) + '">ثبت تأخیر</button>' +
+                '<button class="btn btn-danger" data-action="undone" data-id="' + escapeHtml(task.id) + '">ثبت عدم انجام</button>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderDailyReport() {
+        const todayTasks = state.tasks.filter(isToday);
+
+        if (!todayTasks.length) {
+          el.dailyReportTable.innerHTML = '<tr><td colspan="5">برای امروز داده‌ای ثبت نشده است.</td></tr>';
+          return;
+        }
+
+        el.dailyReportTable.innerHTML = todayTasks.map(function (task) {
+          return (
+            "<tr>" +
+              "<td>" + escapeHtml(task.title) + "</td>" +
+              "<td>" + escapeHtml(task.assignee) + "</td>" +
+              '<td><span class="badge-status ' + statusBadgeClass(task.status) + '">' + escapeHtml(statusLabel(task.status)) + "</span></td>" +
+              "<td>" + escapeHtml(formatDateTime(task.date, task.time)) + "</td>" +
+              "<td>" + formatNumber(task.cost) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function renderMonthlyReport() {
+        const monthlyTasks = getTasksByMonth(new Date());
+        const planned = monthlyTasks.length;
+        const completed = monthlyTasks.filter(function (task) {
+          return task.status === "done" || task.status === "late";
+        }).length;
+        const doneOnly = monthlyTasks.filter(function (task) {
+          return task.status === "done";
+        }).length;
+        const lateOnly = monthlyTasks.filter(function (task) {
+          return task.status === "late";
+        }).length;
+        const undoneOnly = monthlyTasks.filter(function (task) {
+          return task.status === "undone";
+        }).length;
+        const progress = planned ? Math.round((completed / planned) * 100) : 0;
+        const delta = doneOnly - undoneOnly;
+
+        el.monthlyPlanned.textContent = formatNumber(planned);
+        el.monthlyCompleted.textContent = formatNumber(completed);
+        el.monthlyProgress.textContent = formatNumber(progress) + "%";
+
+        let trendText = "وضعیت این ماه متعادل است.";
+        let trendClass = "info";
+
+        if (delta > 0) {
+          trendText = "وضعیت این ماه نشان‌دهنده پیشرفت نسبت به برنامه‌ریزی است.";
+          trendClass = "success";
+        } else if (delta < 0) {
+          trendText = "وضعیت این ماه نشان‌دهنده پسرفت نسبت به برنامه‌ریزی است.";
+          trendClass = "warning";
+        }
+
+        el.monthlyTrendNotice.className = "notice " + trendClass;
+        el.monthlyTrendNotice.textContent = trendText;
+
+        const totalCost = monthlyTasks.reduce(function (sum, task) {
+          return sum + toNumber(task.cost);
+        }, 0);
+
+        const metrics = [
+          ["کارهای برنامه‌ریزی‌شده", planned, "تعداد کل وظایف ثبت‌شده در ماه جاری"],
+          ["کارهای انجام‌شده در موعد", doneOnly, "مواردی که در وضعیت انجام‌شده ثبت شده‌اند"],
+          ["کارهای با تأخیر", lateOnly, "مواردی که پس از موعد انجام شده‌اند"],
+          ["کارهای انجام‌نشده", undoneOnly, "مواردی که در موعد مقرر انجام نشده‌اند"],
+          ["جمع هزینه‌های ماه", formatNumber(totalCost), "هزینه‌های ثبت‌شده برای ماه جاری"],
+          ["درصد تحقق برنامه", progress + "%", "نسبت کارهای نهایی‌شده به کل برنامه"]
+        ];
+
+        el.monthlyMetricsTable.innerHTML = metrics.map(function (item) {
+          return (
+            "<tr>" +
+              "<td>" + escapeHtml(String(item[0])) + "</td>" +
+              "<td>" + escapeHtml(String(item[1])) + "</td>" +
+              "<td>" + escapeHtml(String(item[2])) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function renderUsers() {
+        if (!state.users.length) {
+          el.usersList.innerHTML = '<div class="empty-state">هیچ کاربری ثبت نشده است.</div>';
+          return;
+        }
+
+        el.usersList.innerHTML = state.users.map(function (user) {
+          const isCurrent = state.currentUser && state.currentUser.username === user.username;
+          return (
+            '<div class="timeline-item">' +
+              "<div>" +
+                "<strong>" + escapeHtml(user.username) + (isCurrent ? " (کاربر فعال)" : "") + "</strong>" +
+                "<small>نقش: " + escapeHtml(roleLabel(user.role)) + " | تاریخ ایجاد: " + escapeHtml(formatDateTimeLocal(user.createdAt)) + "</small>" +
+              "</div>" +
+              '<div>' +
+                '<button class="btn btn-outline" data-user-action="password" data-username="' + escapeHtml(user.username) + '">تغییر گذرواژه</button>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderSystemStatus() {
+        el.sysTotalTasks.textContent = formatNumber(state.tasks.length);
+        el.sysTotalUsers.textContent = formatNumber(state.users.length);
+        el.sysLastSaved.textContent = state.lastSavedAt ? formatDateTimeLocal(state.lastSavedAt) : "—";
+      }
+
+      function renderAll() {
+        renderSessionInfo();
+        renderHeader();
+        renderKpis();
+        renderStatusSummary();
+        renderTimeline();
+        renderReminders();
+        renderEndOfDaySummary();
+        renderTaskList();
+        renderDailyReport();
+        renderMonthlyReport();
+        renderUsers();
+        renderSystemStatus();
+      }
+
+      function resetTaskForm() {
+        el.taskTitle.value = "";
+        el.taskDate.value = "";
+        el.taskTime.value = "";
+        el.taskCost.value = "";
+        el.taskDescription.value = "";
+        el.taskReminderMode.value = "default";
+        el.taskPriority.value = "normal";
+        el.taskCategory.value = "general";
+        if (state.currentUser) {
+          el.taskAssignee.value = state.currentUser.username;
+        } else if (state.users[0]) {
+          el.taskAssignee.value = state.users[0].username;
+        }
+        el.taskType.value = "once";
+      }
+
+      function addTask() {
+        const task = {
+          id: uid("task"),
+          title: el.taskTitle.value.trim(),
+          assignee: el.taskAssignee.value,
+          date: el.taskDate.value,
+          time: el.taskTime.value || "09:00",
+          type: el.taskType.value,
+          cost: toNumber(el.taskCost.value),
+          description: el.taskDescription.value.trim(),
+          reminderMode: el.taskReminderMode.value,
+          priority: el.taskPriority.value,
+          category: el.taskCategory.value,
+          status: "pending",
+          createdAt: nowIso(),
+          updatedAt: nowIso(),
+          createdBy: state.currentUser ? state.currentUser.username : "system",
+          completedAt: null,
+          statusPromptedAt: null,
+          history: []
+        };
+
+        if (!task.title || !task.assignee || !task.date) {
+          alert("لطفاً عنوان، مسئول و تاریخ را تکمیل نمایید.");
+          return;
+        }
+
+        task.history.push({
+          action: "create",
+          at: nowIso(),
+          by: task.createdBy,
+          note: "وظیفه ایجاد شد."
+        });
+
+        state.tasks.push(task);
+        saveTasks();
+        notifyBrowser("وظیفه جدید ثبت شد", "وظیفه «" + task.title + "» با موفقیت ثبت شد.");
+        resetTaskForm();
+        renderAll();
+      }
+
+      function findTaskById(id) {
+        return state.tasks.find(function (task) {
+          return task.id === id;
+        }) || null;
+      }
+
+      function updateTaskStatus(id, status) {
+        const task = findTaskById(id);
+        if (!task) return;
+
+        task.status = status;
+        task.completedAt = nowIso();
+        task.updatedAt = nowIso();
+        task.history.push({
+          action: "status",
+          at: nowIso(),
+          by: state.currentUser ? state.currentUser.username : "system",
+          note: "وضعیت به «" + statusLabel(status) + "» تغییر یافت."
+        });
+
+        saveTasks();
+        renderAll();
+      }
+
+      function openTaskDialog(id) {
+        const task = findTaskById(id);
+        if (!task) return;
+
+        state.editingTaskId = id;
+        el.editTitle.value = task.title || "";
+        el.editAssignee.value = task.assignee || "";
+        el.editDate.value = task.date || "";
+        el.editTime.value = task.time || "";
+        el.editType.value = task.type || "once";
+        el.editCost.value = task.cost || 0;
+        el.editDescription.value = task.description || "";
+        el.editReminderMode.value = task.reminderMode || "default";
+        el.editPriority.value = task.priority || "normal";
+        el.editCategory.value = task.category || "general";
+        el.editStatus.value = task.status || "pending";
+        el.editCompletedAt.value = task.completedAt ? task.completedAt.slice(0, 16) : "";
+        el.dialogTitle.textContent = "ویرایش وظیفه";
+        el.dialogSubtitle.textContent = "اطلاعات وظیفه «" + task.title + "» را به‌روزرسانی نمایید.";
+        el.taskDialogBackdrop.classList.add("show");
+      }
+
+      function closeTaskDialog() {
+        state.editingTaskId = null;
+        el.taskDialogBackdrop.classList.remove("show");
+      }
+
+      function saveTaskEdit() {
+        const task = findTaskById(state.editingTaskId);
+        if (!task) return;
+
+        if (!el.editTitle.value.trim() || !el.editAssignee.value || !el.editDate.value) {
+          alert("لطفاً عنوان، مسئول و تاریخ را تکمیل نمایید.");
+          return;
+        }
+
+        task.title = el.editTitle.value.trim();
+        task.assignee = el.editAssignee.value;
+        task.date = el.editDate.value;
+        task.time = el.editTime.value || "09:00";
+        task.type = el.editType.value;
+        task.cost = toNumber(el.editCost.value);
+        task.description = el.editDescription.value.trim();
+        task.reminderMode = el.editReminderMode.value;
+        task.priority = el.editPriority.value;
+        task.category = el.editCategory.value;
+        task.status = el.editStatus.value;
+        task.completedAt = el.editCompletedAt.value ? new Date(el.editCompletedAt.value).toISOString() : null;
+        task.updatedAt = nowIso();
+        task.history.push({
+          action: "edit",
+          at: nowIso(),
+          by: state.currentUser ? state.currentUser.username : "system",
+          note: "اطلاعات وظیفه ویرایش شد."
+        });
+
+        saveTasks();
+        closeTaskDialog();
+        renderAll();
+      }
+
+      function deleteTask() {
+        const task = findTaskById(state.editingTaskId);
+        if (!task) return;
+
+        const confirmed = confirm("آیا از حذف این وظیفه اطمینان دارید؟");
+        if (!confirmed) return;
+
+        state.tasks = state.tasks.filter(function (item) {
+          return item.id !== task.id;
+        });
+
+        saveTasks();
+        closeTaskDialog();
+        renderAll();
+      }
+
+      function rescheduleTask() {
+        const task = findTaskById(state.editingTaskId);
+        if (!task) return;
+
+        const newDate = prompt("تاریخ جدید را با قالب YYYY-MM-DD وارد نمایید:", task.date || "");
+        if (!newDate) return;
+
+        const newTime = prompt("ساعت جدید را با قالب HH:MM وارد نمایید:", task.time || "09:00");
+        if (!newTime) return;
+
+        task.date = newDate;
+        task.time = newTime;
+        task.status = "pending";
+        task.updatedAt = nowIso();
+        task.history.push({
+          action: "reschedule",
+          at: nowIso(),
+          by: state.currentUser ? state.currentUser.username : "system",
+          note: "زمان وظیفه تغییر یافت."
+        });
+
+        saveTasks();
+        closeTaskDialog();
+        renderAll();
+      }
+
+      function openStatusDialog(id) {
+        const task = findTaskById(id);
+        if (!task) return;
+
+        state.pendingStatusTaskId = id;
+        el.statusDialogTaskInfo.textContent =
+          "وظیفه «" + task.title + "» با مسئولیت «" + task.assignee + "» از موعد خود عبور کرده است. لطفاً نتیجه نهایی را مشخص نمایید.";
+        el.statusDialogBackdrop.classList.add("show");
+      }
+
+      function closeStatusDialog() {
+        state.pendingStatusTaskId = null;
+        el.statusDialogBackdrop.classList.remove("show");
+      }
+
+      function setPendingTaskStatus(status) {
+        if (!state.pendingStatusTaskId) return;
+        updateTaskStatus(state.pendingStatusTaskId, status);
+        closeStatusDialog();
+      }
+
+      function handleTaskListClick(event) {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+
+        const action = button.dataset.action;
+        const id = button.dataset.id;
+
+        if (action === "edit") {
+          openTaskDialog(id);
+          return;
+        }
+
+        if (action === "done") {
+          updateTaskStatus(id, "done");
+          return;
+        }
+
+        if (action === "late") {
+          updateTaskStatus(id, "late");
+          return;
+        }
+
+        if (action === "undone") {
+          updateTaskStatus(id, "undone");
+        }
+      }
+
+      function promptPasswordChange(username) {
+        const user = state.users.find(function (item) {
+          return item.username === username;
+        });
+        if (!user) return;
+
+        const newPassword = prompt("گذرواژه جدید را برای کاربر «" + username + "» وارد نمایید:");
+        if (!newPassword) return;
+
+        user.password = newPassword;
+        user.mustChangePassword = false;
+        saveUsers();
+
+        if (state.currentUser && state.currentUser.username === username) {
+          state.currentUser.password = newPassword;
+          saveSession();
+        }
+
+        renderUsers();
+        alert("گذرواژه با موفقیت تغییر یافت.");
+      }
+
+      function addUser() {
+        const username = el.newUserName.value.trim();
+        const password = el.newUserPassword.value.trim();
+
+        if (!username || !password) {
+          alert("لطفاً نام کاربری و گذرواژه را تکمیل نمایید.");
+          return;
+        }
+
+        const exists = state.users.some(function (user) {
+          return user.username.toLowerCase() === username.toLowerCase();
+        });
+
+        if (exists) {
+          alert("این نام کاربری قبلاً ثبت شده است.");
+          return;
+        }
+
+        state.users.push({
+          username: username,
+          password: password,
+          role: "staff",
+          mustChangePassword: false,
+          createdAt: nowIso()
+        });
+
+        saveUsers();
+        populateAssigneeOptions();
+        renderUsers();
+
+        el.newUserName.value = "";
+        el.newUserPassword.value = "";
+      }
+
+      function exportData() {
+        const payload = {
+          users: state.users,
+          tasks: state.tasks,
+          settings: readStorage(STORAGE_KEYS.settings) || DEFAULT_SETTINGS,
+          exportedAt: nowIso()
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "task-manager-backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function importData(file) {
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!data || !Array.isArray(data.users) || !Array.isArray(data.tasks)) {
+              throw new Error("invalid");
+            }
+
+            writeStorage(STORAGE_KEYS.users, data.users);
+            writeStorage(STORAGE_KEYS.tasks, data.tasks);
+            writeStorage(STORAGE_KEYS.settings, data.settings || DEFAULT_SETTINGS);
+
+            loadState();
+            populateAssigneeOptions();
+            renderAll();
+
+            alert("داده‌ها با موفقیت وارد شدند.");
+          } catch (error) {
+            alert("فایل انتخاب‌شده معتبر نیست.");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      function resetAll() {
+        const confirmed = confirm("آیا از بازنشانی کامل داده‌ها اطمینان دارید؟");
+        if (!confirmed) return;
+
+        localStorage.removeItem(STORAGE_KEYS.users);
+        localStorage.removeItem(STORAGE_KEYS.tasks);
+        localStorage.removeItem(STORAGE_KEYS.settings);
+        localStorage.removeItem(STORAGE_KEYS.session);
+        localStorage.removeItem(STORAGE_KEYS.meta);
+
+        initStorage();
+        loadState();
+        populateAssigneeOptions();
+        resetTaskForm();
+        clearSession();
+        showLogin();
+        renderAll();
+      }
+
+      function seedSampleData() {
+        const samples = [
+          {
+            id: uid("task"),
+            title: "تهیه گزارش روزانه واحد مالی",
+            assignee: "arash",
+            date: todayYmd(),
+            time: "10:00",
+            type: "daily",
+            cost: 1500000,
+            description: "تهیه و ثبت گزارش روزانه هزینه‌ها و پرداخت‌ها.",
+            reminderMode: "default",
+            priority: "high",
+            category: "finance",
+            status: "pending",
+            createdAt: nowIso(),
+            updatedAt: nowIso(),
+            createdBy: "system",
+            completedAt: null,
+            statusPromptedAt: null,
+            history: []
+          },
+          {
+            id: uid("task"),
+            title: "پیگیری وضعیت قرارداد خدمات",
+            assignee: "kiarash",
+            date: futureDate(1),
+            time: "14:30",
+            type: "weekly",
+            cost: 0,
+            description: "بررسی وضعیت قرارداد و هماهنگی جهت تمدید.",
+            reminderMode: "default",
+            priority: "normal",
+            category: "operations",
+            status: "pending",
+            createdAt: nowIso(),
+            updatedAt: nowIso(),
+            createdBy: "system",
+            completedAt: null,
+            statusPromptedAt: null,
+            history: []
+          },
+          {
+            id: uid("task"),
+            title: "ارسال گزارش ماهانه پیشرفت پروژه",
+            assignee: "yeganeh",
+            date: futureDate(3),
+            time: "09:00",
+            type: "monthly",
+            cost: 4200000,
+            description: "تجمیع داده‌ها و تهیه گزارش رسمی برای مدیریت.",
+            reminderMode: "default",
+            priority: "critical",
+            category: "reporting",
+            status: "pending",
+            createdAt: nowIso(),
+            updatedAt: nowIso(),
+            createdBy: "system",
+            completedAt: null,
+            statusPromptedAt: null,
+            history: []
+          }
+        ];
+
+        state.tasks = state.tasks.concat(samples);
+        saveTasks();
+        renderAll();
+      }
+
+      function futureDate(offsetDays) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function login() {
+        const username = el.loginUsername.value.trim();
+        const password = el.loginPassword.value;
+
+        const user = state.users.find(function (item) {
+          return item.username === username && item.password === password;
+        });
+
+        if (!user) {
+          alert("نام کاربری یا گذرواژه صحیح نیست.");
+          return;
+        }
+
+        state.currentUser = {
+          username: user.username,
+          role: user.role,
+          password: user.password
+        };
+
+        saveSession();
+        showApp();
+        populateAssigneeOptions();
+        resetTaskForm();
+        renderAll();
+        requestNotificationPermissionIfNeeded();
+      }
+
+      function logout() {
+        clearSession();
+        showLogin();
+        el.loginPassword.value = "";
+      }
+
+      function restoreSession() {
+        if (state.currentUser && state.currentUser.username) {
+          showApp();
+          populateAssigneeOptions();
+          resetTaskForm();
+          renderAll();
+        } else {
+          showLogin();
+        }
+      }
+
+      function openSettingsPage() {
+        switchPage("settingsPage");
+      }
+
+      function autoCheckOverdueTasks() {
+        const settings = readStorage(STORAGE_KEYS.settings) || DEFAULT_SETTINGS;
+        const overduePending = state.tasks.find(function (task) {
+          return isOverdue(task) && task.status === "pending" && !task.statusPromptedAt;
+        });
+
+        if (!overduePending) return;
+
+        overduePending.statusPromptedAt = nowIso();
+        saveTasks();
+
+        notifyBrowser(
+          "نیاز به تعیین وضعیت وظیفه",
+          "وظیفه «" + overduePending.title + "» از موعد عبور کرده است."
+        );
+
+        if (settings.autoOpenStatusDialog) {
+          openStatusDialog(overduePending.id);
+        }
+      }
+
+      function periodicReminderCheck() {
+        const reminders = state.tasks.filter(function (task) {
+          return Boolean(getReminderType(task));
+        });
+
+        reminders.forEach(function (task) {
+          const msg = reminderText(task);
+          if (msg) {
+            notifyBrowser("یادآوری وظیفه", msg);
+          }
+        });
+      }
+
+      function attachEvents() {
+        el.btnLogin.addEventListener("click", login);
+        el.loginPassword.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") login();
+        });
+        el.loginUsername.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") login();
+        });
+
+        el.btnLogout.addEventListener("click", logout);
+        el.btnOpenSettings.addEventListener("click", openSettingsPage);
+        el.btnAddTask.addEventListener("click", addTask);
+        el.btnClearTaskForm.addEventListener("click", resetTaskForm);
+        el.taskList.addEventListener("click", handleTaskListClick);
+        el.btnCloseDialog.addEventListener("click", closeTaskDialog);
+        el.btnSaveTaskEdit.addEventListener("click", saveTaskEdit);
+        el.btnDeleteTask.addEventListener("click", deleteTask);
+        el.btnRescheduleTask.addEventListener("click", rescheduleTask);
+        el.btnCloseStatusDialog.addEventListener("click", closeStatusDialog);
+        el.btnMarkDone.addEventListener("click", function () { setPendingTaskStatus("done"); });
+        el.btnMarkLate.addEventListener("click", function () { setPendingTaskStatus("late"); });
+        el.btnMarkUndone.addEventListener("click", function () { setPendingTaskStatus("undone"); });
+        el.btnAddUser.addEventListener("click", addUser);
+        el.btnExportData.addEventListener("click", exportData);
+        el.btnImportData.addEventListener("click", function () {
+          el.importFileInput.click();
+        });
+        el.importFileInput.addEventListener("change", function (event) {
+          importData(event.target.files[0]);
+          event.target.value = "";
+        });
+        el.btnResetAll.addEventListener("click", resetAll);
+        el.btnSeedSample.addEventListener("click", seedSampleData);
+
+        ["searchQuery", "filterAssignee", "filterStatus", "filterType", "filterDate"].forEach(function (id) {
+          el[id].addEventListener("input", renderTaskList);
+          el[id].addEventListener("change", renderTaskList);
+        });
+
+        el.mainNav.addEventListener("click", function (event) {
+          const button = event.target.closest("button[data-page]");
+          if (!button) return;
+          switchPage(button.dataset.page);
+        });
+
+        el.taskViewTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            state.currentTaskView = tab.dataset.taskView;
+            el.taskViewTabs.forEach(function (item) {
+              item.classList.toggle("active", item === tab);
+            });
+            renderTaskList();
+          });
+        });
+
+        el.usersList.addEventListener("click", function (event) {
+          const button = event.target.closest("button[data-user-action='password']");
+          if (!button) return;
+          promptPasswordChange(button.dataset.username);
+        });
+
+        el.taskDialogBackdrop.addEventListener("click", function (event) {
+          if (event.target === el.taskDialogBackdrop) closeTaskDialog();
+        });
+
+        el.statusDialogBackdrop.addEventListener("click", function (event) {
+          if (event.target === el.statusDialogBackdrop) closeStatusDialog();
+        });
+      }
+
+      function bootstrap() {
+        cacheElements();
+        initStorage();
+        loadState();
+        attachEvents();
+        populateAssigneeOptions();
+        renderAll();
+        restoreSession();
+        autoCheckOverdueTasks();
+        periodicReminderCheck();
+
+        setInterval(function () {
+          loadState();
+          renderAll();
+          autoCheckOverdueTasks();
+        }, 60000);
+      }
+
+      bootstrap();
+    })();
+  </script>
 </body>
 </html>
